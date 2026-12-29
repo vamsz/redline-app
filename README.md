@@ -6,7 +6,7 @@ REDline keeps the data of your hardware tests in one place on your own Windows P
 
 ## Download
 
-**[Download REDline-Setup.exe](https://github.com/vamsz/redline-app/releases/latest/download/REDline-Setup.exe)** (about 1.4 GB)
+**The first version is being tested and will be here soon.** Press **Watch → Custom → Releases** at the top of this page and GitHub tells you when it is out.
 
 REDline is **free for everyone** while we try it out with its first users. There is no licence file and no limit on people. If that ever changes, an update will say so well before.
 
