@@ -1,0 +1,18 @@
+name: Problem
+description: Something does not work
+title: ""
+labels: [problem]
+body:
+  - type: markdown
+    attributes:
+      value: "**This is public: anyone can read it.** Do not write names, test data or secrets."
+  - type: textarea
+    id: what
+    attributes: { label: "What happened, and what did you expect?" }
+    validations: { required: true }
+  - type: input
+    id: feature
+    attributes: { label: "Where in REDline?", placeholder: "for example: Plots, Upload, Ask AI" }
+  - type: input
+    id: version
+    attributes: { label: "REDline version and Windows version" }

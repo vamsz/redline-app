@@ -1,0 +1,52 @@
+<img src="logo.svg" width="72" alt="">
+
+# REDline
+
+REDline keeps the data of your hardware tests in one place on your own Windows PC: drones, rocket motors, vehicles, ships, avionics and test benches. Drop a log file or connect an app, see it as plots in seconds, check it against limits, compare runs, and ask about it in plain language.
+
+## Download
+
+**[Download REDline-Setup.exe](https://github.com/vamsz/redline-app/releases/latest/download/REDline-Setup.exe)** (about 1.4 GB)
+
+REDline is **free for everyone** while we try it out with its first users. There is no licence file and no limit on people. If that ever changes, an update will say so well before.
+
+## What you need
+
+- Windows 10 or 11, 64-bit
+- 16 GB of memory (8 GB is enough to try it)
+- 12 GB of free disk space, plus room for your recordings
+- Internet and an administrator **once**, only if the Windows Subsystem for Linux is not switched on yet. The setup does it for you and may ask for one restart.
+
+You do not need Docker or anything else.
+
+## Install
+
+1. Open `REDline-Setup.exe`.
+2. Windows may say **"Windows protected your PC"** or **"Unknown publisher"**: REDline is new and its setup is not signed with a bought certificate yet. Press **More info**, then **Run anyway**. To be sure the file is ours, compare its SHA-256 with the one in the [release notes](https://github.com/vamsz/redline-app/releases/latest):
+   ```powershell
+   Get-FileHash .\REDline-Setup.exe
+   ```
+3. Choose whether only you or also others in your network will use it. The install takes about 5 minutes.
+4. The last page shows the first user name and password. Sign in and choose your own.
+
+## Updates
+
+REDline looks here for a new version when it starts and once a day, and offers it: **Restart now**, **Tonight** or **Later**. It downloads only what changed, saves your data first, and goes back to the old version by itself if the new one does not start. Every update is signed; anything else is refused.
+
+## Tell us what you think
+
+Use **Feedback** inside REDline, or open an [issue](https://github.com/vamsz/redline-app/issues/new/choose) here. **Issues are public.** Please leave out names, test data and secrets.
+
+## What leaves your PC
+
+Your test data stays on your PC. REDline goes to the internet only for:
+
+- the update check and download, from this page (nothing about you or your data is sent)
+- things you switch on yourself: your own AI key at another company (your questions and the data they are about go there), Google's satellite map, and the team tools you connect
+- feedback you send
+
+There is no tracking.
+
+## Terms
+
+See [LICENSE.md](LICENSE.md). REDline contains open-source software: [notices](THIRD-PARTY-NOTICES.txt). This page holds the program only, not its source code.
