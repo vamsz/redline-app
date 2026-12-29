@@ -8,7 +8,7 @@ REDline keeps the data of your hardware tests in one place on your own Windows P
 
 **The first version is being tested and will be here soon.** Press **Watch → Custom → Releases** at the top of this page and GitHub tells you when it is out.
 
-REDline is **closed, proprietary software: not open source, not MIT.** You may use it **without payment for now**, while we try it out with its first users; no licence file is needed. That can change, and an update will say so beforehand. See the [licence](LICENSE.md).
+REDline is made by Hexagon Systems. It is **closed, proprietary software: not open source, not MIT.** You may use it **without payment for now**, while we try it out with its first users; no licence file is needed. That can change, and an update will say so beforehand. See the [licence](LICENSE.md).
 
 ## What you need
 
@@ -22,7 +22,11 @@ You do not need Docker or anything else.
 ## Install
 
 1. Open `REDline-Setup.exe`.
-2. Windows may say **"Windows protected your PC"** or **"Unknown publisher"**: REDline is new and its setup is not signed with a bought certificate yet. Press **More info**, then **Run anyway**. To be sure the file is ours, compare its SHA-256 with the one in the [release notes](https://github.com/vamsz/redline-app/releases/latest):
+2. **Windows shows a blue warning: "Windows protected your PC", "Unknown publisher".** This is expected. REDline is a new program and Hexagon Systems has not bought a Windows signing certificate yet, so Windows does not know us. It does not mean that something was found in the file.
+   - Press **More info**, then **Run anyway**.
+   - Your browser may say the file "isn't commonly downloaded": choose **Keep**.
+   - Company PC and no **Run anyway**? Your IT department has to allow it.
+   - Only download REDline from this page. To be sure the file is ours, compare its SHA-256 with the one in the [release notes](https://github.com/vamsz/redline-app/releases/latest):
    ```powershell
    Get-FileHash .\REDline-Setup.exe
    ```
