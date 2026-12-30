@@ -37,7 +37,7 @@ You do not need Docker or anything else.
 
 ## Updates
 
-REDline looks here for a new version when it starts and once a day, and offers it: **Restart now**, **Tonight** or **Later**. It downloads only what changed, saves your data first, and goes back to the old version by itself if the new one does not start. Every update is signed; anything else is refused.
+REDline looks here for a new version when it starts and once a day, and offers it: **Restart now**, **Tonight** or **Later**. It downloads only what changed, saves your data first, and goes back to the old version by itself if the new one does not start. Every update is signed; anything else is refused. [What changed](CHANGES.md).
 
 ## Tell us what you think
 

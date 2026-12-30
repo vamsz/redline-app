@@ -390,7 +390,7 @@
     <li><b>You worked alone first:</b> in your own REDline, open the program → <b>Settings → Copy to a team → Save as a file</b>. In the team's REDline, choose that file on the same page of a program. Runs, files, plans, findings and comments are copied; your own copy stays until you delete it.</li>
     <li><b>The main PC is off?</b> The window says what is wrong and has <b>Test connection</b>.</li>
     <li><b>Without the program:</b> a browser on another PC in the office network opens the main PC's address too, for example <code>https://mypc.local:3443</code>. The first time it warns, because REDline made its own certificate: check that the address is yours, then choose <b>Advanced</b> and <b>Continue</b>.</li>
-    <li>A new IP address is no problem: the name stays the same. But do not change the main PC's <i>Windows name</i>: everybody would then need a new code.</li>
+    <li>A new IP address is no problem: the name stays the same. If the main PC gets a new <i>Windows name</i>, close REDline there with <b>Exit → Yes</b> and open it again (it changes its own address), then make a new code for everybody: their accounts stay.</li>
     <li>Moving the team to another main PC takes an IT person: ask us with <b>Feedback</b>.</li>
   </ul>
   <h2>The window</h2>
@@ -1624,7 +1624,7 @@ redline.push(c, feed_id, struct("thrust_N", 1830.5))   % into a live feed (Live 
     <tr><td>The update was undone.</td><td>The new version did not start on this PC, so REDline went back. Nothing is lost. Please send us a <b>Feedback</b>.</td></tr>
     <tr><td>There is no <b>Create account</b> button.</td><td>An admin must sign in once first, and the switch on the <b>People</b> page must be on. After a change it can take a few minutes to show.</td></tr>
     <tr><td>I made an account but see no data.</td><td>You are an Analyst and in no program yet. Ask a Program Lead or an admin to add you.</td></tr>
-    <tr><td>I forgot my password.</td><td>An admin gives you a new one on the <b>People</b> page (<b>New password</b>).</td></tr>
+    <tr><td>I forgot my password.</td><td>An admin gives you a new one on the <b>People</b> page (<b>New password</b>). You are the only admin: on the PC REDline is installed on, right-click its icon beside the clock and choose <b>Forgot the admin password…</b></td></tr>
     <tr><td>Another PC cannot open REDline.</td><td>The main PC must be on and awake, open to the team (People), and its Windows Firewall must allow <b>REDline engine</b>. The REDline window says which of these it is: choose <b>Test connection</b>.</td></tr>
     <tr><td>A team code does not work.</td><td>Copy all of it, from <code>REDLINE-</code> to the end. A code ends after its time, after its number of people, or when an admin stops it. Ask for a new one.</td></tr>
     <tr><td>@mention does not find a colleague.</td><td>You are in two different copies of REDline. One of you has to join the other's team (chapter 8).</td></tr>
