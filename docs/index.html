@@ -1520,6 +1520,33 @@ redline.push(c, feed_id, struct("thrust_N", 1830.5))   % into a live feed (Live 
     <li>Set their <b>clearance</b> (Restricted, Confidential, Secret, Top Secret).</li>
     <li>Add them to programs (Program → Settings → Members).</li>
   </ol>
+  <h2 id="organisation">Who is the admin, and how an organisation sets REDline up</h2>
+  <p><b>Whoever installs REDline is the admin of that copy, and of no other.</b> The setup makes one account named <code>admin</code> with a random password, different on every PC. It shows the password once, on its last page, and REDline asks for a new one at the first sign-in. Every installed copy has its own people and its own data. We, the makers, have no account in it.</p>
+  <table>
+    <tr><th>Who</th><th>What they are</th></tr>
+    <tr><td>The person who installs REDline</td><td><b>Org Admin</b> of that copy</td></tr>
+    <tr><td>Someone who joins with a team code</td><td><b>Analyst</b> in the team's REDline. They stay admin of their own copy on their own PC.</td></tr>
+    <tr><td>Someone who chooses <b>Create account</b></td><td><b>Analyst</b>, and sees no data until added to a program</td></tr>
+    <tr><td>Someone an admin adds or changes on <b>People</b></td><td>The role the admin picks</td></tr>
+  </table>
+  <h3>For an organisation, in this order</h3>
+  <ol class="steps">
+    <li><b>Choose the main PC and the admin.</b> The main PC keeps everybody's data, so take one that stays on. The person who will look after REDline (often IT, or the head of the test team) installs it there, because the installer becomes the admin.</li>
+    <li><b>Sign in</b> as <code>admin</code>, choose your own password and keep it in your organisation's password safe.</li>
+    <li><b>Open it to the others:</b> People → <b>Open REDline to my team</b> (chapter 8). If you chose <b>Also other people in my network</b> in the setup, this is done already.</li>
+    <li><b>Let people in:</b> People → <b>Make a code</b>, and send it to them. They install REDline, choose <b>Join a team</b> and paste it. Everybody comes in as Analyst.</li>
+    <li><b>Give each person the role they need</b> on the People page: Program Lead for those who run a test campaign, Test Engineer for those who bring in data. Few people need to be Org Admin.</li>
+    <li><b>Make a second Org Admin</b>, someone you trust, for when you are ill or on holiday.</li>
+    <li><b>Make the programs and add their members</b> (Program → Settings → Members). Nobody but an Org Admin sees a program they are not in.</li>
+  </ol>
+  <h3>Later</h3>
+  <ul>
+    <li><b>Somebody leaves:</b> People → <b>Remove access</b>. Their work stays.</li>
+    <li><b>The admin leaves:</b> first make somebody else Org Admin. The new admin then removes the old one's access.</li>
+    <li><b>Somebody forgot the password:</b> People → <b>New password</b> in their row.</li>
+    <li><b>The only admin forgot the password, or has already left:</b> on the main PC, signed in to the Windows account that installed REDline, right-click the REDline icon beside the clock and choose <b>Forgot the admin password…</b></li>
+  </ul>
+  <div class="warn">Whoever can use that Windows account on the main PC can become admin this way. Lock the PC, and do not share its Windows password.</div>
 </section>
 
 <section class="chapter" id="c39">

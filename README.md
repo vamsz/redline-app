@@ -35,6 +35,22 @@ You do not need Docker or anything else.
 3. Choose whether only you or also others in your network will use it. The install takes about 5 minutes.
 4. The last page shows the first user name and password. Sign in and choose your own.
 
+## Who is the admin?
+
+**Whoever installs REDline is the admin of that copy, and of no other.** The setup makes an account named `admin` with a random password, shows it once on its last page, and REDline asks for a new one at the first sign-in. Every copy has its own people and data. We have no account in it.
+
+**In an organisation:**
+
+1. Choose one PC that stays on as the **main PC**. The person who will look after REDline installs it there and is the admin.
+2. **People → Open REDline to my team**, then **Make a code** and send it to your colleagues.
+3. They install REDline, choose **Join a team** and paste the code. They come in as **Analyst**.
+4. On the **People** page, give each person the role they need, and make a second person Org Admin in case you are away.
+5. Add people to the programs they work on. Only an Org Admin sees programs they are not in.
+
+**Forgot the admin password?** On the PC REDline is installed on, right-click its icon beside the clock and choose **Forgot the admin password…**. Anyone using that Windows account can do this, so lock the PC.
+
+More in the manual: [Who is the admin, and how an organisation sets REDline up](https://vamsz.github.io/redline-app/#organisation).
+
 ## Updates
 
 REDline looks here for a new version when it starts and once a day, and offers it: **Restart now**, **Tonight** or **Later**. It downloads only what changed, saves your data first, and goes back to the old version by itself if the new one does not start. Every update is signed; anything else is refused. [What changed](CHANGES.md).
