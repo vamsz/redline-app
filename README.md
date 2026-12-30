@@ -6,7 +6,7 @@ REDline keeps the data of your hardware tests in one place on your own Windows P
 
 ## Download
 
-**The first version is being tested and will be here soon.** Press **Watch → Custom → Releases** at the top of this page and GitHub tells you when it is out.
+**[Download REDline-Setup.exe](https://github.com/vamsz/redline-app/releases/latest/download/REDline-Setup.exe)** (about 1.4 GB)
 
 REDline is made by Hexagon Systems. It is **closed, proprietary software: not open source, not MIT.** You may use it **without payment for now**, while we try it out with its first users; no licence file is needed. That can change, and an update will say so beforehand. See the [licence](LICENSE.md).
 
