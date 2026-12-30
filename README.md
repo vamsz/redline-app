@@ -37,15 +37,15 @@ You do not need Docker or anything else.
 
 ## Who is the admin?
 
-**Whoever installs REDline is the admin of that copy, and of no other.** The setup makes an account named `admin` with a random password, shows it once on its last page, and REDline asks for a new one at the first sign-in. Every copy has its own people and data. We have no account in it.
+**Whoever installs REDline is the admin of that copy, and of no other.** The setup makes an account named `admin` with a random password, shows it once on its last page, and REDline asks for a new password and your own name at the first sign-in. Or press **Create account**: the first account on your own PC is its admin. Every copy has its own people and data. We have no account in it.
 
 **In an organisation:**
 
 1. Choose one PC that stays on as the **main PC**. The person who will look after REDline installs it there and is the admin.
-2. **People → Open REDline to my team**, then **Make a code** and send it to your colleagues.
-3. They install REDline, choose **Join a team** and paste the code. They come in as **Analyst**.
+2. **People → Open REDline to my team**.
+3. In the same network the others install REDline, choose **Join a team**, pick your PC and make an account. (Not in their list? **Make a code** and send it.) They come in as **Analyst**.
 4. On the **People** page, give each person the role they need, and make a second person Org Admin in case you are away.
-5. Add people to the programs they work on. Only an Org Admin sees programs they are not in.
+5. Invite people to the programs they work on. Only an Org Admin sees programs they are not in.
 
 **Forgot the admin password?** On the PC REDline is installed on, right-click its icon beside the clock and choose **Forgot the admin password…**. Anyone using that Windows account can do this, so lock the PC.
 

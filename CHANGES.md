@@ -1,5 +1,16 @@
 # What changed in REDline
 
+## 31 December 2026: joining a team is easy
+
+- **Nobody stays "admin".** After the first sign-in REDline asks for your own name and user name. Copies that are in use ask once too.
+- **Create account right after installing.** The first account made on your own PC is its admin, and the setup's `admin` is switched off. Everyone after that starts as Analyst.
+- **Teams in this network.** "Join a team" lists the team PCs on the same Wi-Fi. Pick one, compare the check number with your admin, create your account. The code still works, for networks that keep PCs apart.
+- **Create account stays** when you open REDline to your team; before, it disappeared. Whoever joins is an Analyst and sees no program. Do not want that? Switch it off on the People page and send codes.
+- **Invitations.** An admin or a program's lead invites a person to a program (Program → Settings → Members). They get it on their home page and in the bell, and see the program and its files only after they accept.
+- **Your name is taken?** The newcomer is asked for another one; whoever was there first notices nothing.
+- The bell tells admins who joined, and who accepted or declined.
+- The sign-in page, the first screen and the joining page have one look: the logo no longer jumps. "All ways to start" is now **Back to home page**.
+
 ## 31 December 2026, morning: everybody has their own name
 
 - **Settings → Your name:** change the name your team sees, at any time. You still sign in with the same user name.

@@ -381,8 +381,9 @@
   <p>A team works in <b>one</b> REDline: the one on its <b>main PC</b>. The others open it from their own PCs, so chat, @mentions, shared runs and findings work for everybody. <b>All of the team's data is kept on the main PC.</b> Everybody has their own name there; change yours under <b>Settings → Your name</b>. Two people who each use their own copy cannot see each other.</p>
   <ol class="steps">
     <li><b>Main PC:</b> take one that stays on and awake. Sign in as admin, open <b>People</b> and choose <b>Open REDline to my team</b> (or install with <b>Also other people in my network</b>). REDline restarts; all data stays. If Windows Firewall asks about <b>REDline engine</b>, choose <b>Allow</b> (an administrator has to agree).</li>
-    <li><b>Invite:</b> People → <b>Make a code</b>. Choose how long it works and for how many people, and send it. It is shown only once. <b>Stop it</b> ends a code.</li>
-    <li><b>Join:</b> install REDline on your PC, choose <b>Join a team</b> on the first screen, paste the code and make your account. You come in as <b>Analyst</b> and see the programs you are added to.</li>
+    <li><b>Join from the same network:</b> install REDline on your PC and choose <b>Join a team</b>. Pick the main PC from <b>Teams in this network</b>, and check that the number beside it is the one your admin sees on their People page. Then choose <b>Create account</b>. You come in as <b>Analyst</b>.</li>
+    <li><b>Not in the list?</b> Some office and guest networks keep PCs apart. The admin makes a code instead (People → <b>Make a code</b>, shown only once), and you paste it under <b>Join a team</b>.</li>
+    <li><b>Into a program:</b> the bell tells the admin who is new. An admin or the program's lead invites them under Program → <b>Settings → Members</b>. The invitation waits on their home page: <b>Accept</b> opens the program and its files.</li>
     <li><b>Back to your own REDline:</b> right-click the REDline icon beside the clock → <b>Use my own REDline</b>.</li>
   </ol>
   <ul>
@@ -445,7 +446,7 @@
   <h1><span class="num">9</span>Sign in</h1>
   <figure><img src="img/01-signin.png"><figcaption>The first page you see.</figcaption></figure>
   <ol class="legend"><li><b class="n">1</b><b>Sign in</b>: for people who already have an account.</li>
-    <li><b class="n">2</b><b>Create account</b>: make your own user name and password. Shown when your admin allows it.</li>
+    <li><b class="n">2</b><b>Create account</b>: make your own user name and password. Not there? Your admin has switched it off: ask for a team code.</li>
     <li><b class="n">3</b><b>Join a team</b>: paste the code your admin sent you (chapter 8).</li>
     <li><b class="n">4</b><b>Give feedback</b>: tell us about a problem or an idea, also before you sign in.</li></ol>
   <figure><img src="img/02-keycloak.png"><figcaption>The sign-in page.</figcaption></figure>
@@ -454,9 +455,9 @@
     <li><b class="n">3</b><b>Sign In</b>. If your organisation uses MFA (a second check), you are also asked for a code from your phone.</li>
     <li><b class="n">4</b><b>All ways to start</b>: back to the first page, for example to join a team.</li></ol>
   <h2>Make your own account</h2>
-  <figure><img src="img/02b-create-account.png"><figcaption>Create account: user name, password, e-mail and name. <b>All ways to start</b> (1) goes back to the first page.</figcaption></figure>
-  <p>After <b>Create account</b> you are signed in at once with <b>normal access</b> (role: Analyst). A new account is never an admin. You see the programs you are added to; ask an admin or a Program Lead to add you.</p>
-  <p>On a new installation the first person to sign in is the main admin, with the user name and password from the installer's last page. After that, <b>Create account</b> appears for everyone else.</p>
+  <figure><img src="img/02b-create-account.png"><figcaption>Create account: user name, password, e-mail and name. <b>Back to home page</b> (1) goes back to the first page.</figcaption></figure>
+  <p>After <b>Create account</b> you are signed in at once with <b>normal access</b> (role: Analyst). You see no program until an admin or a Program Lead invites you: the invitation shows on your home page and in the bell. Press <b>Accept</b>. If somebody in the team has your name already, REDline asks you for another one.</p>
+  <p>On a new installation on your own PC you have two ways to begin, and both make you its admin: <b>Create account</b>, or <b>Sign in</b> with the user name and password from the installer's last page. REDline then asks for your own name and user name, so nobody stays "admin".</p>
   <div class="tip">Each person must have their own account. Every action is recorded in the audit log under your name, so never share a login.</div>
 </section>
 
@@ -551,7 +552,7 @@
   </div>
   <figure><img src="img/10-programs.png"><figcaption>Your programs, on Home. Click one to open it.</figcaption></figure>
   <ol class="steps"><li>Click <b>Home</b> on the rail.</li><li>Under <b>Programs</b>, click <b>+ New program</b>, type a name and press <b>Create program</b>.</li>
-    <li>Open the program, go to <b>Settings → Members</b>, and add people by e-mail with a role.</li></ol>
+    <li>Open the program, go to <b>Settings → Members</b>, choose a person of your organisation and a role, and press <b>Invite</b>. They see the program once they accept.</li></ol>
   <figure><img src="img/11-program.png"></figure>
   <ol class="legend">
     <li><b class="n">1</b><b>Program switcher</b>: jump to another program.</li>
@@ -1512,7 +1513,7 @@ redline.push(c, feed_id, struct("thrust_N", 1830.5))   % into a live feed (Live 
   <figure><img src="img/80-people.png"></figure>
   <ol class="legend"><li><b class="n">1</b><b>People</b> on the rail (admins only).</li><li><b class="n">2</b>The switch: may people make their own account?</li><li><b class="n">3</b><b>Add person</b>: make an account for someone.</li><li><b class="n">4</b>Everyone in the organisation, with role and <b>clearance</b>. Change a role here. <i>Analyst (new)</i> is someone who just made their own account.</li></ol>
   <ol class="steps">
-    <li><b>People can create their own account</b>: on, the first screen shows <b>Create account</b>. Off, only you can add people. It starts on when REDline is used on one PC, and off when other PCs on the network can open it.</li>
+    <li><b>People can create their own account</b>: on, the first screen shows <b>Create account</b>. Off, only you can add people. It is on for a PC, also when it is open to a team; on a Linux server it starts off.</li>
     <li>A person who made their own account is marked <b>new</b> and starts as <b>Analyst</b>: normal access, never an admin. They see only the programs they are added to. Nobody checks that the e-mail address is theirs, so make sure you know who it is.</li>
     <li><b>Add person</b>: make the account yourself, by e-mail with a role. REDline shows a temporary password once.</li>
     <li><b>Promote someone</b>: pick another role in their row. <b>Org admin</b> makes them an admin like you: REDline asks first, because an admin sees every program and person and can change anyone's access. Pick a lower role to take it back. You cannot change your own role, so there is always an admin left.</li>
@@ -1526,7 +1527,7 @@ redline.push(c, feed_id, struct("thrust_N", 1830.5))   % into a live feed (Live 
     <tr><th>Who</th><th>What they are</th></tr>
     <tr><td>The person who installs REDline</td><td><b>Org Admin</b> of that copy</td></tr>
     <tr><td>Someone who joins with a team code</td><td><b>Analyst</b> in the team's REDline. They stay admin of their own copy on their own PC.</td></tr>
-    <tr><td>Someone who chooses <b>Create account</b></td><td><b>Analyst</b>, and sees no data until added to a program</td></tr>
+    <tr><td>Someone who chooses <b>Create account</b></td><td><b>Analyst</b>, and sees no data until invited to a program. Only the first account on one's own PC is its admin</td></tr>
     <tr><td>Someone an admin adds or changes on <b>People</b></td><td>The role the admin picks</td></tr>
   </table>
   <h3>For an organisation, in this order</h3>
@@ -1652,7 +1653,7 @@ redline.push(c, feed_id, struct("thrust_N", 1830.5))   % into a live feed (Live 
     <tr><td>REDline does not open, or says <i>REDline does not answer</i>.</td><td>Right after Windows starts it can take a few minutes. Then click <b>Try again</b>. Still nothing: right-click the icon beside the clock, choose <b>Stop REDline</b>, then <b>Start REDline</b>.</td></tr>
     <tr><td>I closed REDline but the PC is still busy.</td><td>Closing the window does not stop it. Right-click the icon beside the clock and choose <b>Stop REDline</b>. In Task Manager its memory is under <i>VmmemWSL</i>.</td></tr>
     <tr><td>The update was undone.</td><td>The new version did not start on this PC, so REDline went back. Nothing is lost. Please send us a <b>Feedback</b>.</td></tr>
-    <tr><td>There is no <b>Create account</b> button.</td><td>An admin must sign in once first, and the switch on the <b>People</b> page must be on. After a change it can take a few minutes to show.</td></tr>
+    <tr><td>There is no <b>Create account</b> button.</td><td>The switch on the <b>People</b> page is off, or REDline was set up for a network and its admin has not signed in yet. After a change it can take a few minutes to show.</td></tr>
     <tr><td>I made an account but see no data.</td><td>You are an Analyst and in no program yet. Ask a Program Lead or an admin to add you.</td></tr>
     <tr><td>I forgot my password.</td><td>An admin gives you a new one on the <b>People</b> page (<b>New password</b>). You are the only admin: on the PC REDline is installed on, right-click its icon beside the clock and choose <b>Forgot the admin password…</b></td></tr>
     <tr><td>Another PC cannot open REDline.</td><td>The main PC must be on and awake, open to the team (People), and its Windows Firewall must allow <b>REDline engine</b>. The REDline window says which of these it is: choose <b>Test connection</b>.</td></tr>
