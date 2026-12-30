@@ -1,5 +1,14 @@
 # What changed in REDline
 
+## 31 December 2026, morning: everybody has their own name
+
+- **Settings → Your name:** change the name your team sees, at any time. You still sign in with the same user name.
+- The person who set REDline up was "Org Admin" to everybody. REDline now asks for a real name where you open it to your team, and before you copy a program to a team.
+- Two people in one team cannot take the same name any more. Where it still happens, REDline shows the tag name behind it.
+- A tag in a message shows the person's name (**@Ravi Kumar**), not the short sign-in name.
+- Joining a team with a sign such as ( or ! in your name said that the password was wrong. It now says what is wrong.
+- "Opening REDline to your team" now says how long it takes.
+
 ## 31 December 2026: free for 3 months, then a licence
 
 - REDline is now free for 3 months on each PC. If you already use it, your 3 months begin on the day you install this update.
