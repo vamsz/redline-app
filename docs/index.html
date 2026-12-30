@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>REDline User Manual</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font: 10.5pt/1.55 "Segoe UI", Arial, sans-serif; color: #1b1b1b; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 6px; letter-spacing: -0.3px; }
+  h1 .num { color: #d40000; margin-right: 8px; }
+  h2 { font-size: 13.5pt; margin: 18px 0 6px; }
+  h3 { font-size: 11pt; margin: 14px 0 4px; }
+  p { margin: 5px 0 8px; }
+  .chapter { break-before: page; }
+  .part { break-before: page; display: flex; flex-direction: column; justify-content: center; height: 245mm; }
+  .part .label { color: #d40000; font: 700 11pt Arial; letter-spacing: 3px; text-transform: uppercase; }
+  .part h1 { font-size: 34pt; }
+  .part p { font-size: 13pt; color: #555; max-width: 140mm; }
+  .lead { font-size: 12pt; color: #333; }
+  figure { margin: 10px 0 14px; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #ccc; border-radius: 4px; display: block; }
+  figcaption { font-size: 9pt; color: #666; margin-top: 4px; }
+  ol.legend { list-style: none; padding: 0; margin: 6px 0 12px; columns: 2; column-gap: 18px; }
+  h2, h3 { break-after: avoid; }
+  ol.legend li { break-inside: avoid; display: inline-block; width: 100%; box-sizing: border-box; margin: 0 0 6px; padding-left: 30px; position: relative; font-size: 9.6pt; }
+  ol.legend li b.n { position: absolute; left: 0; top: 0; width: 21px; height: 21px; border-radius: 50%; background: #e00; color: #fff;
+    font: 700 10.5pt/21px Arial; text-align: center; }
+  ol.legend.one { columns: 1; }
+  .simple { background: #fff6e5; border-left: 5px solid #f0a000; padding: 8px 12px; margin: 10px 0; border-radius: 4px; break-inside: avoid; }
+  .simple::before { content: "In simple words  "; font-weight: 700; color: #a86b00; }
+  .tip { background: #eef6ff; border-left: 5px solid #2a7de1; padding: 8px 12px; margin: 10px 0; border-radius: 4px; break-inside: avoid; }
+  .tip::before { content: "Tip  "; font-weight: 700; color: #1c5fb0; }
+  .warn { background: #fdeeee; border-left: 5px solid #d40000; padding: 8px 12px; margin: 10px 0; border-radius: 4px; break-inside: avoid; }
+  .warn::before { content: "Careful  "; font-weight: 700; color: #b00000; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding-left: 34px; margin: 0 0 8px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 6px; background: #1b1b1b;
+    color: #fff; font: 700 10pt/24px Arial; text-align: center; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.6pt; break-inside: auto; }
+  th, td { border: 1px solid #d6d6d6; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #f2f2f2; }
+  tr { break-inside: avoid; }
+  kbd { font: 600 9pt Consolas, monospace; border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #fafafa; }
+  code { font: 9.5pt Consolas, monospace; background: #f3f3f3; padding: 0 3px; border-radius: 3px; }
+  pre { font: 9pt Consolas, monospace; background: #f3f3f3; padding: 8px 10px; border-radius: 4px; white-space: pre-wrap; }
+  .cover { height: 260mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .logo { width: 84px; height: 84px; display: block; }
+  .cover h1 { font-size: 46pt; margin-top: 28mm; }
+  .cover .sub { font-size: 17pt; color: #444; }
+  .toc { columns: 2; column-gap: 12mm; font-size: 10pt; }
+  .toc a { color: inherit; text-decoration: none; }
+  .toc .p { font-weight: 700; color: #d40000; margin-top: 8px; break-after: avoid; }
+  .toc div { margin: 2px 0; }
+  .flow { display: flex; align-items: stretch; gap: 6px; margin: 12px 0; break-inside: avoid; }
+  .flow div { flex: 1; border: 2px solid #1b1b1b; border-radius: 8px; padding: 8px; text-align: center; font-size: 9.5pt; }
+  .flow div b { display: block; font-size: 10.5pt; }
+  .flow span { align-self: center; font: 700 16pt Arial; color: #d40000; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { border: 1px solid #ddd; border-radius: 6px; padding: 8px 10px; break-inside: avoid; }
+  .card b { display: block; }
+  .fbox { border: 2px solid #1b1b1b; border-radius: 8px; margin: 8px 0 14px; break-inside: avoid; }
+  .fbox div { display: grid; grid-template-columns: 34mm 1fr; border-top: 1px solid #ddd; }
+  .fbox div:first-child { border-top: 0; }
+  .fbox b { background: #f6f6f6; padding: 5px 8px; font-size: 9.4pt; border-right: 1px solid #ddd; }
+  .fbox span { padding: 5px 9px; font-size: 9.8pt; }
+  .fbox .k-src b { background: #e9f3ff; }
+  .fbox .k-prob b { background: #fdeeee; }
+  .fbox .k-sol b { background: #eaf7ea; }
+  .story { background: #f7f7f7; border: 1px dashed #999; border-radius: 6px; padding: 8px 12px; margin: 10px 0; break-inside: avoid; }
+  .story::before { content: "Real example  "; font-weight: 700; color: #1b1b1b; }
+  .src td:first-child { font-weight: 600; width: 23%; }
+  .pathline { font: 9pt Consolas, monospace; color: #333; }
+  .day { counter-reset: d; list-style: none; padding: 0; }
+  .day li { counter-increment: d; position: relative; padding: 6px 8px 6px 44px; margin: 0 0 6px; border-left: 3px solid #d40000;
+    background: #fcfcfc; break-inside: avoid; }
+  .day li::before { content: counter(d); position: absolute; left: 8px; top: 6px; width: 26px; height: 26px; border-radius: 50%;
+    background: #d40000; color: #fff; font: 700 11pt/26px Arial; text-align: center; }
+  .day li .t { font: 600 9pt Consolas, monospace; color: #888; display: block; }
+  @media screen {  /* as a web page (the public docs); the PDF does not see this */
+    html { scroll-behavior: smooth; }
+    body { max-width: 960px; margin: 0 auto; padding: 24px; font-size: 16px; }
+    .cover { height: auto; gap: 24px; } .cover h1 { margin-top: 24px; }
+    .part { height: auto; padding: 72px 0 8px; } .chapter { padding-top: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<section class="cover">
+  <div>
+    <img class="logo" src="img/logo.svg" alt="REDline logo">
+    <h1><span style="color:#d40000">RED</span>line</h1>
+    <div class="sub">User Manual: what every feature is, where its data comes from, which problem it solves, and how to use it</div>
+    <p class="lead" style="margin-top:14mm;max-width:150mm">REDline keeps all the data your machines record during a test in one safe place:
+      drones, rockets, ground vehicles, robots, ships, aircraft avionics and test benches. You see it as plots within seconds,
+      it is checked automatically, the AI tells you what looks wrong, and you can prove the result to your customer.</p>
+  </div>
+  <div style="color:#666;font-size:10pt">
+    Every screenshot is the real application running on real recorded test data.
+    The <b style="color:#e00">numbered red boxes</b> point at the buttons the text talks about.<br>
+    <b>How to read this manual:</b> every feature chapter starts with the same five lines:
+    <i>What it is · Where the data comes from · The real problem · How REDline solves it · Who uses it</i>,
+    then a real example, then the screens step by step.<br>
+    Edition: December 2026 (2nd edition) · For: anyone who will use REDline, no prior knowledge needed.
+  </div>
+</section>
+
+<section class="chapter">
+  <h1>Contents</h1>
+  <div class="toc">
+    <div class="p">Part A: Understand REDline</div>
+    <div><a href="#c1">1. What is REDline?</a></div>
+    <div><a href="#c2">2. Why we are building it</a></div>
+    <div><a href="#c3">3. Where your data comes from (every feed)</a></div>
+    <div><a href="#c4">4. One test day, start to finish</a></div>
+    <div><a href="#c5">5. Who uses it (roles)</a></div>
+    <div><a href="#c6">6. Words you need to know</a></div>
+    <div><a href="#c7">7. What happens inside</a></div>
+    <div class="p">Part B: Getting started</div>
+    <div><a href="#c8">8. Install, open and update REDline</a></div>
+    <div><a href="#c9">9. Sign in</a></div>
+    <div><a href="#c10">10. Choose your sector</a></div>
+    <div><a href="#c11">11. Tour of the screen, and feedback</a></div>
+    <div><a href="#c12">12. The Home page</a></div>
+    <div class="p">Part C: Getting data in and looking at it</div>
+    <div><a href="#c13">13. Programs</a></div>
+    <div><a href="#c14">14. Import a file</a></div>
+    <div><a href="#c15">15. Pull from your lab's database</a></div>
+    <div><a href="#c16">16. Look at a run</a></div>
+    <div><a href="#c17">17. Plots: zoom, pan, play</a></div>
+    <div><a href="#c18">18. Compare two runs</a></div>
+    <div><a href="#c19">19. Prediction vs test</a></div>
+    <div><a href="#c20">20. Find anything (search)</a></div>
+    <div><a href="#c21">21. Share data safely</a></div>
+    <div class="p">Part D: Working as a team</div>
+    <div><a href="#c22">22. Comments, @mentions and the bell</a></div>
+    <div><a href="#c23">23. Workbooks, reports and SQL</a></div>
+    <div class="p">Part E: Testing</div>
+    <div><a href="#c24">24. Test plans, test points and limits</a></div>
+    <div><a href="#c25">25. Requirements and the verification matrix</a></div>
+    <div><a href="#c26">26. Debrief and evidence pack</a></div>
+    <div><a href="#c27">27. Test cards, procedures, findings, FRACAS</a></div>
+    <div><a href="#c28">28. Static fire (rocket motors)</a></div>
+    <div class="p">Part F: Live tests</div>
+    <div><a href="#c29">29. Connect your applications</a></div>
+    <div><a href="#c30">30. Live from PLCs, brokers and robots</a></div>
+    <div><a href="#c31">31. Live operations</a></div>
+    <div><a href="#c32">32. Edge agent (the range laptop)</a></div>
+    <div class="p">Part G: AI and your other tools</div>
+    <div><a href="#c33">33. Ask AI</a></div>
+    <div><a href="#c34">34. Use REDline from Grafana, MATLAB and scripts</a></div>
+    <div><a href="#c35">35. Assets and fleet</a></div>
+    <div><a href="#c36">36. Program tools</a></div>
+    <div><a href="#c37">37. Sector apps: Autonomy, Sea &amp; Maritime, Video, Avionics</a></div>
+    <div class="p">Part H: Administration and safety</div>
+    <div><a href="#c38">38. People, roles and clearance</a></div>
+    <div><a href="#c39">39. Classification marking</a></div>
+    <div><a href="#c40">40. Audit log</a></div>
+    <div><a href="#c41">41. System health, map and backups</a></div>
+    <div class="p">Part I: Reference</div>
+    <div><a href="#c42">42. Keyboard shortcuts</a></div>
+    <div><a href="#c43">43. Supported file formats</a></div>
+    <div><a href="#c44">44. Problems and fixes (FAQ)</a></div>
+  </div>
+</section>
+
+<!-- ============================== PART A ============================== -->
+<section class="part"><div class="label">Part A</div><h1>Understand REDline</h1>
+  <p>What it is, where its data comes from, and one full test day told as a story. No buttons yet.</p></section>
+
+<section class="chapter" id="c1">
+  <h1><span class="num">1</span>What is REDline?</h1>
+  <p class="lead">When a drone flies, a rocket motor fires or a truck drives, its electronics record hundreds or thousands of numbers every second:
+    height, speed, battery voltage, motor temperature, thrust, GPS position, engine speed. Each kind of number is a <b>channel</b>.
+    One test produces one recording full of channels.</p>
+  <p>Without REDline those recordings sit on SD cards, laptops and e-mails. Each needs its own program to open, and somebody has to look
+    through them by hand to find out whether the test passed. That is slow, and problems get missed.</p>
+  <p><b>REDline is one place for all of it.</b> You drop the file in, or connect the machine live, and within seconds:</p>
+  <ul>
+    <li>every channel is drawn as a plot you can zoom into;</li>
+    <li>the data is checked against the limits you set ("roll must stay within ±5°") and marked pass or fail;</li>
+    <li>the AI compares the test with earlier tests of the same machine and points at anything unusual, even things nobody wrote a check for;</li>
+    <li>your team discusses it right next to the data, and a report or signed evidence pack goes to the customer;</li>
+    <li>the original recording is stored safely and never changed, so anyone can prove later exactly what was recorded.</li>
+  </ul>
+  <div class="simple">REDline is a photo album for machine tests that is also the doctor. You put the recordings in; it shows them as
+    pictures (plots) and tells you whether the machine was healthy, and where to look if it was not.</div>
+  <h2>What kinds of tests?</h2>
+  <div class="grid2">
+    <div class="card"><b>Drones and UAS</b>PX4 and ArduPilot flight logs, live MAVLink telemetry, ROS robots, flight test plans.</div>
+    <div class="card"><b>Rockets and motors</b>Static fire: thrust, chamber pressure, burn time, total impulse, motor-to-motor compare.</div>
+    <div class="card"><b>Aircraft avionics</b>IRIG 106 Chapter 10 recorders with MIL-STD-1553 and ARINC 429 buses.</div>
+    <div class="card"><b>Ground vehicles</b>CAN bus logs (candump, Vector BLF, MDF4 from CANedge / Vector / ETAS) decoded with a DBC.</div>
+    <div class="card"><b>Ships and sea robots</b>NMEA 0183 / 2000, AIS, Signal K, ocean sensors, sonar.</div>
+    <div class="card"><b>Labs and test stands</b>CSV, NI TDMS, HDF5, Parquet, MATLAB files, live PLCs (OPC UA), MQTT brokers, your own databases.</div>
+  </div>
+</section>
+
+<section class="chapter" id="c2">
+  <h1><span class="num">2</span>Why we are building it</h1>
+  <table>
+    <tr><th style="width:38%">The problem today</th><th>What REDline does about it</th></tr>
+    <tr><td>Test data is scattered across laptops, SD cards and different tools.</td><td>One catalog: every test of every program, searchable in one box.</td></tr>
+    <tr><td>Someone has to look through every log by hand, often days later.</td><td>Checks run automatically on import; the AI flags unusual behaviour within seconds, even live during the test.</td></tr>
+    <tr><td>Defence data cannot go to the internet or to a foreign cloud.</td><td>Runs fully <b>air-gapped</b> on your own server or a laptop at the range. It calls no outside service unless you connect one yourself.</td></tr>
+    <tr><td>Defence formats (Chapter 10, 1553, ARINC 429, STANAG 4609, MAVLink) need special tools.</td><td>All read directly, with nothing extra to install.</td></tr>
+    <tr><td>Every lab already uses different software (CANape, LabVIEW, MATLAB, Grafana, PLCs, InfluxDB).</td><td>REDline reads their files, listens to their live feeds, pulls from their databases, and lets their tools read REDline back.</td></tr>
+    <tr><td>Problems are discussed in WhatsApp and e-mail, far from the data.</td><td>Comments pinned to the exact second of the run, with @mentions that tell the right person.</td></tr>
+    <tr><td>Proving to a customer that a requirement was met takes weeks of paperwork.</td><td>Requirement → test point → result → signed evidence pack, linked to the original file by its fingerprint.</td></tr>
+    <tr><td>Sharing with a vendor or government means e-mailing files.</td><td>Controlled sharing: only the channels and time you choose, with expiry, watermark and a record of every access.</td></tr>
+    <tr><td>Similar foreign tools are expensive.</td><td>About ten times cheaper, and it runs on a single server or a 16 GB laptop.</td></tr>
+  </table>
+</section>
+
+<section class="chapter" id="c3">
+  <h1><span class="num">3</span>Where your data comes from (every feed)</h1>
+  <p class="lead">"Feed" means any way data reaches REDline. There are only four roads in. Every machine and every program you already
+    use takes one of them.</p>
+  <div class="flow">
+    <div><b>Road 1: a file</b>recorded by the machine, copied after the test (SD card, logger, laptop)</div>
+    <div><b>Road 2: live</b>REDline listens to or connects to the machine while it runs</div>
+    <div><b>Road 3: a pull</b>REDline fetches data from a database or web address you point at</div>
+    <div><b>Road 4: a push</b>your script, MATLAB or edge device sends data to REDline</div>
+  </div>
+  <p>Find your machine or program in the table: it tells you which road, what to do, and which chapter explains it.</p>
+  <table class="src">
+    <tr><th>Where the data is born</th><th>The software in between</th><th>How it reaches REDline</th><th>Chapter</th></tr>
+    <tr><td>PX4 / ArduPilot drone</td><td>Flight controller SD card; QGroundControl, Mission Planner, MAVProxy</td><td>Road 1: drop the <code>.ulg</code> / <code>.bin</code> / <code>.tlog</code>. Road 2: forward MAVLink UDP to REDline while flying.</td><td>14, 29</td></tr>
+    <tr><td>Ground vehicle, truck, tank</td><td>CAN logger (candump, Vector CANoe / CANape, CSS CANedge, ETAS INCA)</td><td>Road 1: drop the <code>.log</code> / <code>.blf</code> / <code>.mf4</code> together with its <code>.dbc</code>.</td><td>14</td></tr>
+    <tr><td>Aircraft avionics bus</td><td>Chapter 10 flight test recorder (Heim, TTC, Smartronix, Wideband, Wyle…)</td><td>Road 1: drop the <code>.ch10</code>; load the ICD so 1553 / 429 words become units.</td><td>14, 36</td></tr>
+    <tr><td>Rocket motor test stand</td><td>DAQ (NI, Dewesoft, HBM), PLC, thrust-curve file</td><td>Road 1: CSV / TDMS / HDF5 / MDF4 / <code>.eng</code>. Road 2: OPC UA from the stand's PLC.</td><td>14, 28, 30</td></tr>
+    <tr><td>Lab instruments</td><td>NI-DAQmx, LabJack, SCPI meters and supplies</td><td>Road 4: a ready script pushes values live (the program's Connect apps tab).</td><td>29</td></tr>
+    <tr><td>PLC, SCADA, test controller</td><td>OPC UA server</td><td>Road 2: REDline connects as an OPC UA client and subscribes.</td><td>30</td></tr>
+    <tr><td>IoT / gateway sensors</td><td>MQTT broker (Mosquitto, EMQX, HiveMQ)</td><td>Road 2: REDline subscribes to the topics.</td><td>30</td></tr>
+    <tr><td>Robot (ROS 1 / ROS 2)</td><td>Bag recorder; rosbridge</td><td>Road 1: drop the <code>.bag</code> / <code>.mcap</code> / <code>.db3</code>. Road 2: connect to rosbridge (port 9090).</td><td>14, 30</td></tr>
+    <tr><td>Data already in a database</td><td>InfluxDB, PostgreSQL / TimescaleDB</td><td>Road 3: write a query, REDline pulls the result as a run.</td><td>15</td></tr>
+    <tr><td>Data science files</td><td>Python, pandas, MATLAB</td><td>Road 1: Parquet, HDF5, MATLAB <code>.mat</code>. Road 4: MATLAB toolbox or Python SDK.</td><td>14, 34</td></tr>
+    <tr><td>Ships</td><td>OpenCPN, Signal K, AIS receivers, CTD probes, sonar</td><td>Road 2: NMEA over UDP, Signal K. Road 1: <code>.nmea</code>, <code>.cnv</code>, <code>.xtf</code>.</td><td>29, 37</td></tr>
+    <tr><td>Cameras</td><td>GoPro, STANAG 4609 video payloads</td><td>Road 1: drop the video; it plays in step with the plots.</td><td>37</td></tr>
+    <tr><td>Test range far from the office</td><td>Edge agent on the range laptop</td><td>Road 4: the agent keeps everything locally and uploads when the link is up.</td><td>32</td></tr>
+    <tr><td>Public flight logs, file servers</td><td>PX4 Flight Review, any web address</td><td>Road 3: paste the address under Settings → API keys &amp; imports.</td><td>15</td></tr>
+  </table>
+  <p>And the other way round, data <b>out</b> of REDline: Grafana dashboards, MATLAB, Python, Excel (CSV), webhooks to Slack / Mattermost,
+    controlled shares to customers, signed evidence packs (chapters 21, 26, 34).</p>
+  <div class="simple">Whatever records your test, there is a road from it into REDline. If you can copy a file, you can use Road 1 today.</div>
+</section>
+
+<section class="chapter" id="c4">
+  <h1><span class="num">4</span>One test day, start to finish</h1>
+  <p class="lead">This is how a real team uses REDline on a flight test day, from the customer's requirement to the signed proof.
+    Every step points to the chapter that shows the buttons. The data is the real hexacopter flight used in this manual.</p>
+  <ol class="day">
+    <li><span class="t">Weeks before</span><b>The customer's requirements arrive as an Excel sheet</b> (GSQR: "attitude hold in hover: |roll| ≤ 5°").
+      The program lead imports the sheet; no retyping (chapter 25).</li>
+    <li><span class="t">Weeks before</span><b>The lead writes the test plan</b>: test point TP-2 "Hover attitude" with a limit "roll between −5° and +5°".
+      A test point that names the requirement code is linked to it automatically; others get suggestions (chapters 24, 25).</li>
+    <li><span class="t">Test day, 08:30</span><b>At the range, the ground station is connected once</b>: QGroundControl forwards MAVLink to REDline
+      (chapter 29). The test conductor opens the program: the drone shows at the top, under Live now.</li>
+    <li><span class="t">08:44</span><b>The drone flies.</b> Height, roll and battery stream into live plots. The limits of TP-2 are checked live; the AI
+      compares every 2 seconds with this drone's earlier flights (chapter 31).</li>
+    <li><span class="t">08:51:34</span><b>An alert:</b> roll reaches −5.15° during hover. Everyone at the range sees it at the same moment.</li>
+    <li><span class="t">08:52</span><b>The drone lands; the engineer copies the SD-card log</b> and drops it in Import. Within seconds every one of its
+      2,870 channels is plotted and checked: TP-1 PASS, TP-2 FAIL at 459.35 s (chapters 14, 16).</li>
+    <li><span class="t">09:00</span><b>"Why?"</b> The engineer asks the AI. It answers from numbered evidence: which channel went wrong first [E1],
+      what changed since the last flight [C1], a similar past case [S1], and shows each claim's source (chapter 33).</li>
+    <li><span class="t">09:05</span><b>The engineer pins a comment to the exact second</b>: "roll goes past 5°, @lead can you check the props?".
+      The lead's bell lights up; one click opens the run at that moment (chapter 22).</li>
+    <li><span class="t">09:20</span><b>A finding is raised</b> from the failed check, with comments and a corrective action. If it is a hardware failure,
+      it goes into FRACAS (chapter 27).</li>
+    <li><span class="t">Next week</span><b>After a prop change, the drone flies again; TP-2 passes.</b> The lead signs off the test point with that run.
+      The requirement turns green in the verification matrix (chapters 24, 25).</li>
+    <li><span class="t">End of campaign</span><b>The evidence pack goes to the customer</b>: one signed zip with the matrix, the reports and the fingerprints of
+      every original file. The inspector checks it with ordinary tools, no REDline needed (chapter 26). Only the channels they need are
+      shared, with an expiry date (chapter 21).</li>
+  </ol>
+  <div class="simple">Requirement in, plan written, test flown and watched live, problem seen in seconds, cause explained with evidence,
+    discussed at the exact moment, fixed, proved, and handed over, all in one place and all traceable to the original recording.</div>
+</section>
+
+<section class="chapter" id="c5">
+  <h1><span class="num">5</span>Who uses it (roles)</h1>
+  <p>Everyone signs in with their own account. What you can do depends on your <b>role</b> and on which <b>programs</b> you are a member of.
+    If you are not a member of a program, you cannot see it at all.</p>
+  <table>
+    <tr><th>Role</th><th>Typical person</th><th>Can do</th></tr>
+    <tr><td><b>Org Admin</b></td><td>IT / security officer</td><td>Add people, give clearance, see the audit log and system health, manage everything.</td></tr>
+    <tr><td><b>Program Lead</b></td><td>Test director, project manager</td><td>Create programs, add members, write test plans and requirements, share data outside.</td></tr>
+    <tr><td><b>Test Engineer</b></td><td>The engineer at the range</td><td>Import files, start live feeds, run checks, close test points, write findings.</td></tr>
+    <tr><td><b>Analyst</b></td><td>Data analyst, designer</td><td>View, analyse, comment and export, but not change test plans or import.</td></tr>
+    <tr><td><b>External Viewer</b></td><td>Government inspector, vendor</td><td>Read only what was explicitly shared with them, nothing else.</td></tr>
+  </table>
+  <div class="simple">Think of a school: the principal (admin) manages everyone; a class teacher (program lead) runs one class (program);
+    students (engineers) do the experiments; visitors (external viewers) see only the projects put on display for them.</div>
+</section>
+
+<section class="chapter" id="c6">
+  <h1><span class="num">6</span>Words you need to know</h1>
+  <table>
+    <tr><th style="width:22%">Word</th><th>Meaning</th><th style="width:32%">Example</th></tr>
+    <tr><td><b>Program</b></td><td>A project. It holds the tests, people, plans and requirements of one project. Access is given per program.</td><td>"UAS-7 Hexacopter flight test"</td></tr>
+    <tr><td><b>Run</b></td><td>One recording of one test: one flight, one firing, one drive. Usually one file or one live session.</td><td>px4_v6x_hexa_flight (a 7.7-minute flight)</td></tr>
+    <tr><td><b>Channel</b></td><td>One measured quantity inside a run, with its unit, sampled over time.</td><td>vehicle_local_position.z (height, metres)</td></tr>
+    <tr><td><b>Sample</b></td><td>One value of one channel at one moment.</td><td>z = −20.0 m at 08:51:34.423</td></tr>
+    <tr><td><b>Feed</b></td><td>Any way data reaches REDline: a file, a live stream, a database pull, a push (chapter 3).</td><td>MAVLink from QGroundControl</td></tr>
+    <tr><td><b>Asset</b></td><td>A physical thing tested many times: a drone, a motor serial, a vessel.</td><td>HX-6 hexacopter</td></tr>
+    <tr><td><b>Test plan / test point</b></td><td>The to-do list of a campaign, and one line of it, usually with limits that decide pass or fail.</td><td>TP-2 Hover attitude: roll between −5° and +5°</td></tr>
+    <tr><td><b>Limit / check</b></td><td>A rule on a channel: minimum, maximum, range, rate of change or duration.</td><td>battery voltage ≥ 21 V</td></tr>
+    <tr><td><b>Requirement</b></td><td>What the customer asked for (GSQR / QR line). Test points prove requirements.</td><td>GSQR-01 Operating ceiling ≤ 120 m</td></tr>
+    <tr><td><b>Finding</b></td><td>A problem someone noted, linked to a run and a moment, with comments and a status.</td><td>"Roll oscillation at 7:20"</td></tr>
+    <tr><td><b>Comment / @mention</b></td><td>A note pinned to a moment of a run; writing @name tells that person (their bell lights up).</td><td>"@lead check the props"</td></tr>
+    <tr><td><b>Workbook</b></td><td>A saved set of channels to plot, reusable on any run, shareable as a link.</td><td>"Hover check"</td></tr>
+    <tr><td><b>Evidence card</b></td><td>One numbered fact the AI was given ([E1], [C1]…). Every claim the AI makes must cite one.</td><td>[E1] roll left normal first at 459 s</td></tr>
+    <tr><td><b>DBC / ICD</b></td><td>Dictionaries that say what the raw bytes on a CAN bus (DBC) or avionics bus (ICD) mean.</td><td>engine speed = bytes 4–5 × 0.125 rpm</td></tr>
+    <tr><td><b>PLC / OPC UA</b></td><td>The controller of a test stand or machine, and the standard way to read its values over the network.</td><td>stand PLC publishing Thrust</td></tr>
+    <tr><td><b>MQTT broker</b></td><td>A post office for sensor messages: devices publish to topics, REDline subscribes.</td><td>topic stand/imu</td></tr>
+    <tr><td><b>SHA-256</b></td><td>A file's fingerprint. If one byte changes, the fingerprint changes. Proves a file is the original.</td><td>6caf368c49…</td></tr>
+    <tr><td><b>Air-gapped</b></td><td>A network with no connection to the internet.</td><td>A secure lab or a test range</td></tr>
+  </table>
+</section>
+
+<section class="chapter" id="c7">
+  <h1><span class="num">7</span>What happens inside</h1>
+  <div class="flow">
+    <div><b>1. Machine</b>drone, motor, vehicle, aircraft, ship, bench</div><span>→</span>
+    <div><b>2. Feed</b>file, live, pull or push (chapter 3)</div><span>→</span>
+    <div><b>3. REDline</b>fingerprint, store original, read every channel</div><span>→</span>
+    <div><b>4. Checks + AI</b>limits pass/fail; unusual behaviour flagged</div><span>→</span>
+    <div><b>5. People</b>plots, comments, findings, reports, shares</div>
+  </div>
+  <h2>What happens when a file arrives</h2>
+  <ol class="steps">
+    <li><b>Fingerprint.</b> REDline computes the file's SHA-256. The same file twice in one program is stored once.</li>
+    <li><b>Detect the format</b> from the file's own first bytes (PX4, MDF4, Chapter 10, Parquet, HDF5…), not just its name.</li>
+    <li><b>Store the original</b> exactly as it is, forever. REDline never changes it.</li>
+    <li><b>Read the channels</b> with their names, units and times (GPS time is turned into UTC with the correct leap seconds).</li>
+    <li><b>Find the asset</b> from the hardware ID inside the log, if there is one.</li>
+    <li><b>Check</b> every test-point limit on every sample; the AI compares the run with this asset's earlier runs.</li>
+    <li><b>Notify</b>: the run shows <i>ready</i>, or <i>needs review</i>; webhooks tell your chat.</li>
+  </ol>
+  <h2>The parts inside (for the IT person)</h2>
+  <table>
+    <tr><th>Part</th><th>What it does</th></tr>
+    <tr><td>REDline window (web app)</td><td>Everything you click. On a Windows PC it is a program with its own window. Colleagues who use a team server open the same screens at the server's address.</td></tr>
+    <tr><td>API server</td><td>Checks who you are and what you may see, and does the work. Everything on screen is also a documented REST API, Python SDK and MATLAB toolbox.</td></tr>
+    <tr><td>PostgreSQL</td><td>Programs, people, plans, requirements, findings, comments, the audit log.</td></tr>
+    <tr><td>ClickHouse</td><td>The measured values (billions of samples, fast to plot at any zoom).</td></tr>
+    <tr><td>Object store</td><td>The original files and videos, encrypted.</td></tr>
+    <tr><td>Keycloak</td><td>Sign-in: passwords, single sign-on, MFA, LDAP / Active Directory.</td></tr>
+    <tr><td>Worker + live agent</td><td>Import files in the background, receive and fetch live feeds (MAVLink, NMEA, MQTT, OPC UA, ROS), run checks and live AI.</td></tr>
+  </table>
+</section>
+
+<!-- ============================== PART B ============================== -->
+<section class="part"><div class="label">Part B</div><h1>Getting started</h1>
+  <p>Install, sign in, and learn your way around the screen in ten minutes.</p></section>
+
+<section class="chapter" id="c8">
+  <h1><span class="num">8</span>Install, open and update REDline</h1>
+  <p>On a Windows PC, REDline is a normal desktop program: install it once, then open it from its icon. For a whole team, your IT people can put it on a server instead.</p>
+  <h2>What the computer needs</h2>
+  <table>
+    <tr><th>Use</th><th>Computer</th></tr>
+    <tr><td>Trying it out, or a laptop at the range</td><td>Windows 10 or 11, 4 cores, 16 GB of memory (8 GB is enough to try it), 12 GB free disk plus room for your recordings. You need no Docker and no other program: REDline brings everything itself.</td></tr>
+    <tr><td>A team server</td><td>Linux with Docker, 8 or more cores, 32 GB of memory, disk for your data (original files are kept forever).</td></tr>
+    <tr><td>REDline AI</td><td>Much faster with an NVIDIA graphics card. No such card? You can also use your own AI key (chapter 33).</td></tr>
+  </table>
+  <h2>On a Windows PC</h2>
+  <ol class="steps">
+    <li>Open <b>github.com/vamsz/redline-app</b> in your browser, click the newest <b>Release</b> and download <b>REDline-Setup</b>. It is one file. REDline is made by Hexagon Systems. It is closed software, not open source; you may use it without payment for now, and you need no licence file.</li>
+    <li>Double-click the file. Windows may say <i>Windows protected your PC</i> and <i>Unknown publisher</i>: REDline has no paid Windows certificate yet. Check that you downloaded it from the address above, then click <b>More info</b> and <b>Run anyway</b>.</li>
+    <li>If a part of Windows called <b>WSL</b> is not switched on yet, the setup asks to switch it on. Press <b>OK</b>. This one step needs an administrator and the internet, and Windows may have to restart once. The setup then opens again by itself.</li>
+    <li>Read the licence terms, tick the box to accept them, and click <b>Next</b>.</li>
+    <li>Choose <b>Only me</b> or <b>Also other people in my network</b> and wait a few minutes.</li>
+    <li>The last page shows the name and password of the first admin. <b>Write them down: they are shown only once.</b> REDline asks for a new password when you sign in the first time.</li>
+    <li>Open <b>REDline</b> from its icon on the desktop. If REDline is not running yet, the window says <i>Starting REDline…</i> and opens by itself when it is ready.</li>
+  </ol>
+  <h3 id="team">Work as a team</h3>
+  <p>A team works in <b>one</b> REDline: the one on its <b>main PC</b>. The others open it from their own PCs, so chat, @mentions, shared runs and findings work for everybody. <b>All of the team's data is kept on the main PC.</b> Two people who each use their own copy cannot see each other.</p>
+  <ol class="steps">
+    <li><b>Main PC:</b> take one that stays on and awake. Sign in as admin, open <b>People</b> and choose <b>Open REDline to my team</b> (or install with <b>Also other people in my network</b>). REDline restarts; all data stays. If Windows Firewall asks about <b>REDline engine</b>, choose <b>Allow</b> (an administrator has to agree).</li>
+    <li><b>Invite:</b> People → <b>Make a code</b>. Choose how long it works and for how many people, and send it. It is shown only once. <b>Stop it</b> ends a code.</li>
+    <li><b>Join:</b> install REDline on your PC, choose <b>Join a team</b> on the first screen, paste the code and make your account. You come in as <b>Analyst</b> and see the programs you are added to.</li>
+    <li><b>Back to your own REDline:</b> right-click the REDline icon beside the clock → <b>Use my own REDline</b>.</li>
+  </ol>
+  <ul>
+    <li><b>Somebody is not in the office:</b> install a private network app such as Tailscale on both PCs and sign in to the same private network. Then join with a code as usual. Never open the main PC to the internet.</li>
+    <li><b>You worked alone first:</b> in your own REDline, open the program → <b>Settings → Copy to a team → Save as a file</b>. In the team's REDline, choose that file on the same page of a program. Runs, files, plans, findings and comments are copied; your own copy stays until you delete it.</li>
+    <li><b>The main PC is off?</b> The window says what is wrong and has <b>Test connection</b>.</li>
+    <li><b>Without the program:</b> a browser on another PC in the office network opens the main PC's address too, for example <code>https://mypc.local:3443</code>. The first time it warns, because REDline made its own certificate: check that the address is yours, then choose <b>Advanced</b> and <b>Continue</b>.</li>
+    <li>A new IP address is no problem: the name stays the same. But do not change the main PC's <i>Windows name</i>: everybody would then need a new code.</li>
+    <li>Moving the team to another main PC takes an IT person: ask us with <b>Feedback</b>.</li>
+  </ul>
+  <h2>The window</h2>
+  <p>REDline has a window of its own. You need no browser and no web address, and there is no separate Windows title bar above it: REDline's own top bar does that job.</p>
+  <ul>
+    <li><b>Move it:</b> drag it by an empty part of the top bar.</li>
+    <li><b>Minimise, maximise, close:</b> the three buttons at the top right.</li>
+    <li><b>Closing the window does not stop REDline.</b> Live recording goes on, and the REDline icon stays beside the Windows clock (sometimes under the small arrow there).</li>
+  </ul>
+  <h3>The icon beside the clock</h3>
+  <p>Hold the mouse on it to see if REDline is running and how much memory it uses. Double-click it to open the window. Click it with the right mouse button for this menu:</p>
+  <table>
+    <tr><th style="width:26%">Menu</th><th>What it does</th></tr>
+    <tr><td><b>Open REDline</b></td><td>Opens the window.</td></tr>
+    <tr><td><b>Stop REDline…</b></td><td>Stops everything and gives the memory back to your PC. Recordings and live tests that are running stop too. Your data stays.</td></tr>
+    <tr><td><b>Start REDline</b></td><td>Starts it again. Opening REDline from the desktop icon does the same.</td></tr>
+    <tr><td><b>Exit</b></td><td>Takes the icon away. REDline asks if it should stop too, or go on recording in the background.</td></tr>
+  </table>
+  <h2>Updates</h2>
+  <p>REDline looks for a new version when it starts and once a day. It downloads only what changed, in the background, and then shows <b>Update ready</b> with what is new.</p>
+  <table>
+    <tr><th style="width:26%">Button</th><th>What happens</th></tr>
+    <tr><td><b>Restart now</b></td><td>REDline closes for about two minutes and comes back in the new version.</td></tr>
+    <tr><td><b>Tonight</b></td><td>It updates between 22:00 and 6:00, if the PC is on.</td></tr>
+    <tr><td><b>Later</b></td><td>Nothing changes now. REDline asks again another time.</td></tr>
+  </table>
+  <ul>
+    <li><b>Your data is saved first.</b> If the new version does not start, REDline goes back to the old one by itself.</li>
+    <li>REDline never updates in the middle of a live test, an import or an upload.</li>
+    <li>Only real updates are accepted: each one is signed. A changed or damaged one is refused.</li>
+    <li><b>A PC without internet:</b> download the newest REDline-Setup on another PC, bring it on a USB stick and run it. Your data stays.</li>
+  </ul>
+  <h2>Remove REDline</h2>
+  <p>Windows <b>Settings → Apps → REDline → Uninstall</b>. Your data stays on the PC unless you say twice that it should be deleted too.</p>
+  <h2>On a team server (for IT)</h2>
+  <ol class="steps">
+    <li>Copy the settings file: <code>cp deploy/.env.example deploy/.env</code> and put a strong password in every line that asks for one. REDline refuses to start while a password is missing.</li>
+    <li>Start everything: <code>docker compose -f deploy/docker-compose.yml up -d</code>. For a site with no internet, use the offline bundle (one file, about 1 GB, installs in about a minute with no network).</li>
+    <li>Wait until <code>docker compose ps</code> shows <b>api</b> as <b>healthy</b> (about a minute).</li>
+    <li>On the server, open <b>http://localhost:3000</b>. Everyone else opens <b>https://&lt;server-name&gt;:3443</b> in a browser.</li>
+  </ol>
+  <table>
+    <tr><th>Address</th><th>What you find there</th></tr>
+    <tr><td>http://localhost:3000</td><td>REDline itself</td></tr>
+    <tr><td>https://localhost:3443</td><td>The same, encrypted (TLS)</td></tr>
+    <tr><td>http://localhost:3000/api/docs</td><td>The API reference, for programmers</td></tr>
+    <tr><td>http://localhost:8080/admin</td><td>Keycloak: sign-in settings, company accounts, MFA (admins only)</td></tr>
+  </table>
+</section>
+
+<section class="chapter" id="c9">
+  <h1><span class="num">9</span>Sign in</h1>
+  <figure><img src="img/01-signin.png"><figcaption>The first page you see.</figcaption></figure>
+  <ol class="legend"><li><b class="n">1</b><b>Sign in</b>: for people who already have an account.</li>
+    <li><b class="n">2</b><b>Create account</b>: make your own user name and password. Shown when your admin allows it.</li></ol>
+  <figure><img src="img/02-keycloak.png"><figcaption>The sign-in page.</figcaption></figure>
+  <ol class="legend"><li><b class="n">1</b><b>Username</b>: the one you chose, or the one your admin gave you.</li>
+    <li><b class="n">2</b><b>Password</b>: your own password.</li>
+    <li><b class="n">3</b><b>Sign In</b>. If your organisation uses MFA (a second check), you are also asked for a code from your phone.</li></ol>
+  <h2>Make your own account</h2>
+  <figure><img src="img/02b-create-account.png"><figcaption>Create account: user name, password, e-mail and name.</figcaption></figure>
+  <p>After <b>Create account</b> you are signed in at once with <b>normal access</b> (role: Analyst). A new account is never an admin. You see the programs you are added to; ask an admin or a Program Lead to add you.</p>
+  <p>On a new installation the first person to sign in is the main admin, with the user name and password from the installer's last page. After that, <b>Create account</b> appears for everyone else.</p>
+  <div class="tip">Each person must have their own account. Every action is recorded in the audit log under your name, so never share a login.</div>
+</section>
+
+<section class="chapter" id="c10">
+  <h1><span class="num">10</span>Choose your sector</h1>
+  <p>The very first time, REDline asks <b>"What are you testing?"</b>. Your choice only hides apps you do not need. It never hides data and never changes who can see what.</p>
+  <figure><img src="img/03-sector.png"></figure>
+  <ol class="legend one"><li><b class="n">1</b>Click the card that matches your work: <b>Defense</b>, <b>Maritime</b> or <b>Space</b>. You can change it any time in Profile → Settings.</li></ol>
+  <h2>A sector for a whole program</h2>
+  <p>A Program Lead can give a program its own sector with the box next to the program's name. Then everyone who opens that program sees the same tabs and the same Connect apps, whatever their own choice. Leave it on <b>Each user's sector</b> to let each person's own choice decide. Changing it is written to the audit log.</p>
+</section>
+
+<section class="chapter" id="c11">
+  <h1><span class="num">11</span>Tour of the screen, and feedback</h1>
+  <p>Every page has the same frame: a bar at the top and a column of icons on the left (the <b>rail</b>).</p>
+  <figure><img src="img/04-layout.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>REDline logo</b>: back to the Home page.</li>
+    <li><b class="n">2</b><b>The rail</b>: one icon per app. Hover to see its name.</li>
+    <li><b class="n">3</b><b>Search</b>: find any run, channel, program or asset. Shortcut <kbd>/</kbd>.</li>
+    <li><b class="n">4</b><b>Ask AI</b>: opens the AI panel. The red number counts runs with problems nobody has reviewed yet.</li>
+    <li><b class="n">5</b><b>?</b>: keyboard shortcuts.</li>
+    <li><b class="n">6</b><b>Your initials</b>: profile, <b>Settings</b> (your sector: Defence, Maritime or Space; light / dark theme; your own AI keys, chapter 33; the map key, for admins), sign out. The rail and Connect apps show only your sector's apps.</li>
+  </ol>
+  <p>Next to Ask AI is the <b>bell</b>: it shows a red number when a colleague mentions you (chapter 22). The number can take up to half a minute to appear.</p>
+  <h2>The icons on the rail</h2>
+  <figure style="width:62%"><img src="img/05-rail.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Home</b>: today's summary, alerts, and all your programs (projects, with their runs, plans and requirements).</li>
+    <li><b class="n">2</b><b>Assets &amp; fleet</b>: every vehicle or motor, and trends across tests.</li>
+    <li><b class="n">3</b><b>Shared with me</b>: data other organisations shared with you.</li>
+  </ol>
+  <p>Everything about a program is <b>inside that program</b>: test plans (<b>Plan</b>), live data, connected applications and logs (<b>Data</b>), vehicles and
+    vessels (<b>Assets &amp; lab</b>). Open a run or a test plan and the program's name and tabs stay on top. On Home, a program with
+    live data has a green <b>● live</b> mark.</p>
+  <p><b>Upload</b> (drop files or folders) is inside each program too: <b>Program → Data → Upload</b>. Files go only into that program.</p>
+  <p>Admins also see <b>People</b>, <b>Audit log</b> and <b>System</b> below a line (chapters 38–41).</p>
+  <div class="grid2">
+    <figure><img src="img/07-settings.png"><figcaption>Click your initials: Light, Dark or System theme; sign out.</figcaption></figure>
+    <figure><img src="img/08-shortcuts.png"><figcaption>Press <kbd>?</kbd> anywhere: the keyboard shortcuts.</figcaption></figure>
+  </div>
+  <h2>Tell us what you think: Feedback</h2>
+  <p>Something is broken, missing or hard to understand? Click <b>Feedback</b> in the top bar. It is on every page, also on the sign-in screen.</p>
+  <figure><img src="img/96-feedback.png"><figcaption>The feedback form shows everything that will be sent.</figcaption></figure>
+  <ol class="steps">
+    <li>Choose <b>Problem</b>, <b>Idea</b> or <b>Question</b> and write what you want to say.</li>
+    <li>Read the text that will be sent. You can change all of it. REDline adds only the part of the program you were in, the REDline version and your Windows version. It never adds names, runs, vehicles or test data.</li>
+    <li>Click <b>Continue on GitHub</b>. GitHub opens in your browser with the text filled in; you send it there with your own GitHub account. There you can also add a picture, if you want to.</li>
+  </ol>
+  <div class="warn"><b>Feedback is public.</b> Anyone can read it on github.com/vamsz/redline-app. Do not write names, test data or secrets.</div>
+  <p><b>Connect GitHub</b> (at the bottom of the Feedback window): connect your GitHub account once with a short code. Then you can send feedback without leaving REDline, and see the answers to it. You can disconnect at any time. On a PC without internet, the form offers to copy the text instead, so you can send it another way.</p>
+</section>
+
+<section class="chapter" id="c12">
+  <h1><span class="num">12</span>The Home page</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>The first page after sign-in: what needs your attention today.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>Every run and live feed in every program you are a member of.</span></div>
+    <div class="k-prob"><b>The problem</b><span>A busy range day produces dozens of runs; the one with the failure gets lost in the pile.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Failures and AI alerts come first, newest first, each one click from the exact moment.</span></div>
+    <div><b>Who uses it</b><span>Everyone, every morning.</span></div>
+  </div>
+  <figure><img src="img/06-home.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Today</b>: runs imported in the last 24 hours, checks that failed, live tests running now, files still processing.</li>
+    <li><b class="n">2</b><b>Alerts</b>: each failed check or AI finding, newest first. Click to jump to that moment in the run.</li>
+    <li><b class="n">3</b><b>Programs</b>: every program you are in, your role, test points closed (e.g. 1/3) and which is next. <b>+ New program</b> creates one (leads and admins).</li>
+    <li><b class="n">4</b><b>Recent runs</b>: the latest tests, with asset, length and check result; <i>needs review</i> in red means something failed.</li>
+  </ol>
+  <h2>The first time: no data yet</h2>
+  <figure><img src="img/06b-start.png"><figcaption>Home before there is any data.</figcaption></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Drop files or a folder here</b>: drag your recordings onto the cloud, or click <b>Choose files</b> or <b>Choose folder</b>. REDline then asks which program they belong to. If you have none, you create it in the same step.</li>
+    <li><b class="n">2</b><b>Which files work?</b>: the list of file types for your sector.</li>
+    <li><b class="n">3</b><b>Connect an app</b>: see data live during a test, straight from the app you already use (chapter 29).</li>
+  </ol>
+  <p>An Analyst who is in no program yet sees <i>No test data to show yet</i>: ask a Program Lead to add you.</p>
+</section>
+
+<!-- ============================== PART C ============================== -->
+<section class="part"><div class="label">Part C</div><h1>Getting data in and looking at it</h1>
+  <p>Files, databases, plots, comparisons, search and safe sharing.</p></section>
+
+<section class="chapter" id="c13">
+  <h1><span class="num">13</span>Programs</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>A project folder that also decides who gets in. Runs, plans, requirements and findings all live inside a program.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>Created by a Program Lead; filled by imports, live feeds and pulls.</span></div>
+    <div class="k-prob"><b>The problem</b><span>Different projects (and different customers) must not see each other's data.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Only members can open a program; each member has a role in it.</span></div>
+    <div><b>Who uses it</b><span>Program Leads create; everyone works inside.</span></div>
+  </div>
+  <figure><img src="img/10-programs.png"><figcaption>Your programs, on Home. Click one to open it.</figcaption></figure>
+  <ol class="steps"><li>Click <b>Home</b> on the rail.</li><li>Under <b>Programs</b>, click <b>+ New program</b>, type a name and press <b>Create program</b>.</li>
+    <li>Open the program, go to <b>Settings → Members</b>, and add people by e-mail with a role.</li></ol>
+  <figure><img src="img/11-program.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Program switcher</b>: jump to another program.</li>
+    <li><b class="n">2</b><b>Classification</b>: the security marking of everything in this program (chapter 39).</li>
+    <li><b class="n">3</b><b>Plan</b>: requirements, test plans, test cards, procedures, tracker.</li>
+    <li><b class="n">4</b><b>Data</b>: live data and logs, connected apps, upload, avionics ICDs, edge devices.</li>
+    <li><b class="n">5</b><b>Analysis</b>: formulas and workbooks, autonomy datasets, AI agents.</li>
+    <li><b class="n">6</b><b>Issues</b>: findings, FRACAS.</li>
+    <li><b class="n">7</b><b>Assets &amp; lab</b>: this program's vehicles and vessels, calibration, HIL benches.</li>
+    <li><b class="n">8</b><b>Settings</b>: members, API keys and imports, shares.</li>
+    <li><b class="n">9</b><b>Upload</b>: opens Data → Upload to add recordings to this program.</li>
+    <li><b class="n">10</b><b>A run</b>: name, file name, status (READY when done), duration, samples, size, time. Click to open.</li>
+  </ol>
+  <figure><img src="img/49-members.png"><figcaption>Settings → Members: who is in this program and with which role.</figcaption></figure>
+</section>
+
+<section class="chapter" id="c14">
+  <h1><span class="num">14</span>Import a file</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>Giving REDline a recording made by a machine, so every channel becomes a plot and gets checked.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>The machine's own recorder: drone SD card, CAN logger, Chapter 10 recorder, test-stand DAQ, robot bag, camera (Road 1, chapter 3).</span></div>
+    <div class="k-prob"><b>The problem</b><span>Each recorder writes a different format that needs its own (often expensive) program to open.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>REDline reads 30+ formats directly. Drop the file, wait seconds, every channel is plotted and checked.</span></div>
+    <div><b>Who uses it</b><span>Test Engineers (Analysts can view but not import).</span></div>
+  </div>
+  <figure><img src="img/12-import.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Data → Upload</b>: in the program the files belong to. They go only there.</li>
+    <li><b class="n">2</b><b>The cloud box</b>: drag files or a whole folder here. <b>Which files work?</b> lists the file types.</li>
+    <li><b class="n">3</b><b>Choose files</b>: the normal file picker.</li>
+    <li><b class="n">4</b><b>Choose folder</b>: imports every log in a folder (a whole test day from an SD card).</li>
+    <li><b class="n">5</b><b>Recent uploads</b>: this program's files, detected format, asset (<i>AUTO</i> = recognised from the hardware ID), result, time.</li>
+  </ol>
+  <h2>Step by step</h2>
+  <ol class="steps">
+    <li>Copy the recording to your computer (table below says where it is).</li>
+    <li>Open the program (Home → Programs), then <b>Data → Upload</b>.</li>
+    <li>Drag the file onto the cloud box. If the recording needs a dictionary (a <code>.dbc</code> for CAN), drop both together.
+      The result shows <i>queued → parsing → ready</i>: a few seconds for a flight log; a 774 MB Chapter 10 recording took 8.5 s.</li>
+    <li>Click the run name to open it.</li>
+  </ol>
+  <h2>Where do I find the file?</h2>
+  <table>
+    <tr><th>Machine</th><th>The file to import</th></tr>
+    <tr><td>PX4 drone (Pixhawk)</td><td>SD card <code>log/&lt;date&gt;/*.ulg</code>, or QGroundControl → Analyze Tools → Log Download.</td></tr>
+    <tr><td>ArduPilot drone / plane / sub</td><td>SD card <code>APM/LOGS/*.BIN</code>, or telemetry logs <code>*.tlog</code>.</td></tr>
+    <tr><td>Vehicle CAN bus</td><td>candump <code>.log</code>, Vector <code>.blf</code>, or <b>MDF4 <code>.mf4</code></b> from CANedge, CANape, CANoe or ETAS INCA, with the <code>.dbc</code>.
+      An MF4 that already holds decoded values needs no DBC.</td></tr>
+    <tr><td>Flight test instrumentation</td><td>IRIG 106 Chapter 10 <code>.ch10</code> / <code>.c10</code> (tested on Heim, TTC, Smartronix, Wideband, Wyle recorders).</td></tr>
+    <tr><td>Test stand / lab logger</td><td>CSV (any columns; the Mapping Wizard helps), NI <code>.tdms</code>, <b>HDF5</b> <code>.h5</code>, <b>Parquet</b> <code>.parquet</code>, MATLAB <code>.mat</code> (also v7.3), MDF4.</td></tr>
+    <tr><td>Rocket motor curve</td><td>RASP <code>.eng</code> or a CSV of thrust over time.</td></tr>
+    <tr><td>Robot</td><td>ROS 2 <code>.mcap</code> / <code>.db3</code>, ROS 1 <code>.bag</code>.</td></tr>
+    <tr><td>Camera</td><td>GoPro <code>.mp4</code> (video plus GPS), STANAG 4609 <code>.ts</code>.</td></tr>
+  </table>
+  <div class="story">A heavy truck's CAN logger (CANedge) writes an <code>.MF4</code> file to its SD card. The engineer drops it with the J1939 DBC:
+    engine speed (913–1762 rpm) and wheel speed (19–88 km/h) appear as plots. Every one of its 145,534 CAN frames was checked against asammdf,
+    the reference MDF reader: identical.</div>
+  <h2>A CSV with unusual columns: the Mapping Wizard</h2>
+  <p>If REDline cannot tell which column is time and what the units are, it asks: pick the time column and its format, name each column and its unit
+    (and a scale factor if the logger records volts that must become newtons). The mapping is remembered for the next file from the same logger.</p>
+  <figure><img src="img/ext-wizard.png"><figcaption>The Mapping Wizard on a real thrust-stand CSV.</figcaption></figure>
+  <div class="tip">Importing the same file twice is safe: REDline recognises its fingerprint and shows <i>already imported</i>.</div>
+  <h2>A format REDline does not know</h2>
+  <p>An org admin can add your own reader: a few lines of Python under <b>Program → Data → File readers</b>. From then on files with that ending open like any other. The code runs in a locked box with no network and nothing but the one file.</p>
+</section>
+
+<section class="chapter" id="c15">
+  <h1><span class="num">15</span>Pull from your lab's database</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>Fetch test data that already sits in a database, with a query, and turn the result into a run.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>Your lab's existing InfluxDB 2 or PostgreSQL / TimescaleDB (Road 3, chapter 3); also any web address or PX4 Flight Review.</span></div>
+    <div class="k-prob"><b>The problem</b><span>Many labs already log everything into a time-series database. Exporting by hand to CSV loses units, time zones and precision.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>REDline runs your query (read-only) and stores the exact rows it got as the run's original file, so the pull itself is provable.</span></div>
+    <div><b>Who uses it</b><span>Test Engineers and Program Leads (Program → Settings → API keys &amp; imports).</span></div>
+  </div>
+  <figure><img src="img/94-dbpull.png"><figcaption>Program → Settings → API keys &amp; imports → "Or pull from a database".</figcaption></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Database type</b>: PostgreSQL / TimescaleDB (SQL) or InfluxDB 2 (Flux).</li>
+    <li><b class="n">2</b><b>Where</b>: the database server, port, database name and a <b>read-only</b> user (for InfluxDB: its address and organisation).</li>
+    <li><b class="n">3</b><b>Password or API token</b>: stored encrypted and never shown again.</li>
+    <li><b class="n">4</b><b>Query</b>: which rows to fetch, e.g. one test's time window.</li>
+    <li><b class="n">5</b><b>Pull</b>: the run appears under Runs when ready; the Imports table shows progress and any error.</li>
+  </ol>
+  <h2>What the query should return</h2>
+  <table>
+    <tr><th>Shape</th><th>Example</th><th>Becomes</th></tr>
+    <tr><td>Long: time, name, value</td><td><code>SELECT time, sensor, reading FROM stand WHERE …</code></td><td>one channel per sensor name</td></tr>
+    <tr><td>Wide: time, col1, col2…</td><td><code>SELECT time, thrust_n, pc_bar FROM firing_12</code></td><td>one channel per column</td></tr>
+    <tr><td>InfluxDB raw points</td><td><code>from(bucket:"stand") |&gt; range(…) |&gt; filter(…)</code></td><td>measurement.tags.field</td></tr>
+  </table>
+  <div class="story">A lab keeps its IMU test bench in TimescaleDB. The engineer pulls one morning's run with a SELECT: 6 channels × 17,070 samples
+    arrive, every value identical to the database and every time exact to the microsecond. REDline only reads: the query runs in a read-only transaction,
+    and only SELECT is accepted.</div>
+  <p>The same page also imports <b>from a web address</b> (an S3 link, a file server) and searches public <b>PX4 Flight Review</b> logs (when internet is allowed).</p>
+</section>
+
+<section class="chapter" id="c16">
+  <h1><span class="num">16</span>Look at a run</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>The page for one test: summary, plots, map, checks, events, comments and details.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>The imported file or recorded live feed, plus the checks and AI results computed on it.</span></div>
+    <div class="k-prob"><b>The problem</b><span>A flight log has 2,870 channels. Where do you even start?</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>The Overview shows the key numbers and "What to look at" first; ready-made report tabs show what an expert would plot.</span></div>
+    <div><b>Who uses it</b><span>Everyone.</span></div>
+  </div>
+  <figure><img src="img/13-run.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Run name</b>, then length, number of channels, format and fingerprint.</li>
+    <li><b class="n">2</b><b>Classification</b> of this run.</li>
+    <li><b class="n">3</b><b>Debrief</b>: one-page summary (chapter 26).</li>
+    <li><b class="n">4</b><b>Share</b>: send safely to another organisation (chapter 21).</li>
+    <li><b class="n">5</b><b>Workbook</b>: apply a saved set of channels (chapter 23).</li>
+    <li><b class="n">6</b><b>Save view</b>: keep the current channels as a workbook.</li>
+    <li><b class="n">7</b><b>Compare with</b>: draw another run on top (chapter 18).</li>
+    <li><b class="n">8</b><b>Tabs</b>: Overview, Replay, report tabs (Motion, Attitude, Position, Sensors, Power), Channels, Checks &amp; events, <b>Comments</b>, Config, Details.</li>
+    <li><b class="n">9</b><b>Key numbers</b>: duration, height gained, top speed, limit checks, vehicle errors, AI findings.</li>
+    <li><b class="n">10</b><b>What to look at</b>: each problem with its time; <b>view →</b> jumps there. <b>✓ Real fault</b> / <b>✗ Normal</b> teaches the AI.</li>
+  </ol>
+  <div class="simple">The Overview is the run's report card. The red and yellow lines in "What to look at" are the teacher's notes saying "check this part".</div>
+  <figure><img src="img/14-run-bottom.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Channel search</b>: type part of a name (e.g. <i>battery</i>).</li>
+    <li><b class="n">2</b><b>Channel list</b>: click a channel to plot it.</li>
+    <li><b class="n">3</b><b>Step back</b> in time.</li>
+    <li><b class="n">4</b><b>Play</b>: the test plays like a video; map, values and video follow the cursor.</li>
+    <li><b class="n">5</b><b>Step forward</b>.</li>
+    <li><b class="n">6</b><b>Playback speed</b>: 0.5× to 10×.</li>
+    <li><b class="n">7</b><b>Map</b>: where the vehicle was (needs GPS in the log). With no key set it shows the offline globe. An Org Admin can turn on <b>Google satellite</b> imagery under <b>Settings → Map</b> by pasting a Google Maps API key with the Map Tiles API enabled. REDline checks the key with Google before saving it. Note: every map view then tells Google which area you are looking at. Air-gapped installs refuse the key.</li>
+    <li><b class="n">8</b><b>Value table</b>: key values at the cursor's moment.</li>
+  </ol>
+  <figure><img src="img/21-report-tab.png"><figcaption>A ready-made report tab (Attitude &amp; control): the plots an expert looks at first, already set up.</figcaption></figure>
+  <figure><img src="img/19-checks.png"><figcaption>Checks &amp; events. <b>PASS</b> TP-1 Climb to ceiling. <b>FAIL</b> TP-2 Hover attitude: roll reached −5.15° (limit ±5) at 459.35 s.</figcaption></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Checks &amp; events</b> tab.</li>
+    <li><b class="n">2</b><b>Raise finding</b>: turn a failure into a finding for someone to investigate.</li>
+    <li><b class="n">3</b><b>Events</b>: every message the vehicle logged (armed, take-off, failsafe, landing).</li>
+  </ol>
+  <figure><img src="img/20-replay.png"><figcaption>Replay: the flight on the map with key signals and events on one timeline.</figcaption></figure>
+  <figure><img src="img/22-details.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Details</b> tab.</li>
+    <li><b class="n">2</b><b>What the file says about itself</b>: software, hardware, board ID, start time.</li>
+    <li><b class="n">3</b><b>Asset</b>: which vehicle (filled automatically from the board ID).</li>
+    <li><b class="n">4</b><b>Tags</b>: short labels to find runs later.</li>
+    <li><b class="n">5</b><b>Notes</b>: test conditions, weather, anything unusual.</li>
+    <li><b class="n">6</b><b>Re-parse</b>: read the stored original again (after loading a new ICD or DBC).</li>
+    <li><b class="n">7</b><b>Attach video</b> (chapter 37).</li>
+  </ol>
+</section>
+
+<section class="chapter" id="c17">
+  <h1><span class="num">17</span>Plots: zoom, pan, play</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>Stacked time-series charts on one shared time axis.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>Every sample of the channels you tick, straight from the store.</span></div>
+    <div class="k-prob"><b>The problem</b><span>Millions of points freeze ordinary tools, and averaging hides the one spike that matters.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Every zoom level loads in well under a second and keeps the highest and lowest value of every pixel, so no spike is ever hidden.</span></div>
+    <div><b>Who uses it</b><span>Everyone.</span></div>
+  </div>
+  <figure><img src="img/15-chart.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>A plotted channel</b> (highlighted in the list). Click again to remove it.</li>
+    <li><b class="n">2</b><b>The chart</b>: one row per channel, one time axis.</li>
+    <li><b class="n">3</b><b>+ Add channel</b>: type a name to add it.</li>
+    <li><b class="n">4</b><b>Legend</b>: colour, channel and unit.</li>
+  </ol>
+  <table>
+    <tr><th>To do this</th><th>Do this</th></tr>
+    <tr><td>Zoom in</td><td>Press the mouse on the plot, drag sideways over the part you want, release, then 🔍+ on the menu that opens.
+      Or the 🔍+ icon at the top right of the chart (it shows when the mouse is over the chart), or hold <kbd>Ctrl</kbd> (<kbd>⌘</kbd> on a Mac) and turn the mouse wheel: it zooms around the mouse.</td></tr>
+    <tr><td>Zoom out a step</td><td>Double-click the plot, or the 🔍− icon (twice as wide each time).</td></tr>
+    <tr><td>Zoom back out to the whole run</td><td>The ⌂ icon, or <kbd>Z</kbd></td></tr>
+    <tr><td>Hide a chart for now</td><td><b>▾</b> at the right of its header folds it; <b>▸</b> opens it again.</td></tr>
+    <tr><td>Ask the AI about a stretch</td><td>Drag over it, then <b>✦ Ask AI</b>: type your question (or leave the box empty for "what happens here?") and <b>Ask</b>.
+      The AI gets the exact times and the chart's name.</td></tr>
+    <tr><td>Tell the team about a stretch</td><td>Drag over it, then <b>@ Tell the team</b>: the Comments tab opens pinned to that stretch with <b>@</b> typed; pick a teammate and write (chapter 22).</td></tr>
+    <tr><td>Move earlier / later</td><td><kbd>←</kbd> / <kbd>→</kbd> (a quarter window)</td></tr>
+    <tr><td>Read exact values</td><td>Hover over the plot.</td></tr>
+    <tr><td>Play the test</td><td><b>▶</b> at the bottom, or <kbd>Space</kbd>.</td></tr>
+  </table>
+  <figure><img src="img/16b-select.png"><figcaption>Drag over a stretch: the menu (1) shows its start and end time and offers 🔍+ (zoom to it), <b>✦ Ask AI</b> and <b>@ Tell the team</b>; ✕ closes it.
+    The zoom icons (2) sit on the chart: 🔍+ zoom in, 🔍− zoom out, ⌂ whole run. <b>▾</b> in the header folds the chart (3).</figcaption></figure>
+  <figure><img src="img/16-zoomed.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Zoomed in</b>: take-off and landing in detail.</li>
+    <li><b class="n">2</b><b>Full run</b>: back to the whole test (same as <kbd>Z</kbd>).</li>
+  </ol>
+</section>
+
+<section class="chapter" id="c18">
+  <h1><span class="num">18</span>Compare two runs</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>Draw a second run on top of the first, channel by channel.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>Any two ready runs of the same program; channels with the same name are paired.</span></div>
+    <div class="k-prob"><b>The problem</b><span>"Did the change we made since last week help?" is hard to see from two separate plots.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Both curves on one axis, in two colours, zooming together.</span></div>
+    <div><b>Who uses it</b><span>Engineers and analysts.</span></div>
+  </div>
+  <ol class="steps"><li>Open the first run.</li><li>Choose the second in <b>Compare with…</b> (<kbd>C</kbd>).</li><li>Same-named channels are drawn together.</li></ol>
+  <figure><img src="img/17-compare.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Overlaid</b>: the runs drawn over this one, picked in <b>More → Compare with another…</b>. Up to 5; <b>✕</b> takes one off.</li>
+    <li><b class="n">2</b><b>Legend</b>: which colour is which run.</li>
+    <li><b class="n">3</b><b>Both runs</b> on each plot.</li>
+  </ol>
+</section>
+
+<section class="chapter" id="c19">
+  <h1><span class="num">19</span>Prediction vs test</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>A score of how close a prediction was to the measured test, for every channel.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>The prediction: a simulation, HIL run, design curve or reference test, imported as a run. The test: the measured run.</span></div>
+    <div class="k-prob"><b>The problem</b><span>Validating a model against a test is usually done in a spreadsheet, slowly, by one expert.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>RMS error, peak, total (integral), shape match and time lag, judged against a tolerance you set.</span></div>
+    <div><b>Who uses it</b><span>Design engineers, analysts.</span></div>
+  </div>
+  <p>The run chosen in <b>Compare with</b> is the <b>prediction</b>; the open run is the <b>measured test</b>.</p>
+  <div class="story">A rocket motor fired in 1999 (the test) against the 1997 firing of the same motor type (the reference prediction): total impulse within 0.8 %,
+    but the curve shape differs by 16.4 %, so at 10 % tolerance it is ✕ outside, at 20 % ✓ within.</div>
+  <figure><img src="img/18-pvt.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Overlaid</b>: the prediction, picked in <b>More → Compare with another…</b>.</li>
+    <li><b class="n">2</b><b>Both curves</b> on one plot.</li>
+    <li><b class="n">3</b><b>The table</b>: one row per channel.</li>
+    <li><b class="n">4</b><b>Tolerance</b>: change it and ✓ / ✕ update at once.</li>
+  </ol>
+  <table>
+    <tr><th>Column</th><th>What it means</th></tr>
+    <tr><td>RMS error</td><td>Typical difference, as % of the measured range. Lower is better.</td></tr>
+    <tr><td>Peak</td><td>How much higher (+) or lower (−) the predicted peak was.</td></tr>
+    <tr><td>Integral</td><td>Difference in total area (for thrust: total impulse).</td></tr>
+    <tr><td>r</td><td>Shape similarity: 1.0 identical, 0 unrelated.</td></tr>
+    <tr><td>Lag</td><td>Time shift if the prediction is early or late.</td></tr>
+    <tr><td>Judged over</td><td>Only the time both runs cover is judged.</td></tr>
+  </table>
+  <div class="simple">You guessed how a ball would bounce, then filmed it. This table tells you how good your guess was.</div>
+</section>
+
+<section class="chapter" id="c20">
+  <h1><span class="num">20</span>Find anything (search)</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>One search box for runs, channels, programs, assets, tags and linked team messages.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>Everything in programs you are a member of, plus connected chat / issues / wiki (chapter 36).</span></div>
+    <div class="k-prob"><b>The problem</b><span>"Which flight had the GPS glitch last month?" means opening file after file.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Type part of a name; results are grouped and dated, one key to open.</span></div>
+    <div><b>Who uses it</b><span>Everyone.</span></div>
+  </div>
+  <p>Click the search bar, or press <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd>.</p>
+  <figure><img src="img/24-search.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Type here</b>.</li>
+    <li><b class="n">2</b><b>Group heading</b> (Runs, Channels, Programs, Assets…) with a count.</li>
+    <li><b class="n">3</b><b>A result</b>, with its program (and run).</li>
+    <li><b class="n">4</b><b>When</b> it was imported, so same-named runs can be told apart.</li>
+  </ol>
+  <p><kbd>↑</kbd> <kbd>↓</kbd> move, <kbd>Enter</kbd> opens, <kbd>Esc</kbd> closes.</p>
+</section>
+
+<section class="chapter" id="c21">
+  <h1><span class="num">21</span>Share data safely</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>Give a customer, inspector or vendor read access to part of a run, for a limited time.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>The run you share; only the channels and time window you tick.</span></div>
+    <div class="k-prob"><b>The problem</b><span>E-mailing a whole log leaks everything in it, forever, with no record of who opened it.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Chosen channels and time only, an expiry date, a watermark with the receiver's name, every access audited, revoke any time.</span></div>
+    <div><b>Who uses it</b><span>Program Leads.</span></div>
+  </div>
+  <figure><img src="img/23-share.png"><figcaption>The Share dialog on a run.</figcaption></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>With</b>: the receiver's e-mail or external organisation.</li>
+    <li><b class="n">2</b><b>Expires in</b>: access stops by itself.</li>
+    <li><b class="n">3</b><b>Whole run</b>, or only the zoomed time window.</li>
+    <li><b class="n">4</b><b>Note</b>: why you share (shown to them, kept in the audit log).</li>
+    <li><b class="n">5</b><b>Search channels</b>.</li>
+    <li><b class="n">6</b><b>Tick each channel</b> they may see; the rest stays hidden.</li>
+    <li><b class="n">7</b><b>Share</b>.</li>
+  </ol>
+  <div class="warn">Classified runs can only be shared with a named person who holds enough clearance. REDline refuses anything else and records the attempt.</div>
+  <figure><img src="img/47-shares.png"><figcaption>Program → Settings → Shares: everything shared, with expiry and Revoke (access stops immediately).</figcaption></figure>
+  <figure><img src="img/ext-share-view.png"><figcaption>What the receiver sees: only the granted channels and time, watermarked.</figcaption></figure>
+  <h2>Guest links: no account needed</h2>
+  <p>When you share with an e-mail address you can tick <b>guest link</b>. The person opens the link, types their address and a code sent to it, and sees only the channels and time you picked. An org admin turns this on first, under <b>System → Guest links</b>; it needs your mail server. Never for classified runs. <b>Revoke</b> closes it at once.</p>
+</section>
+
+<!-- ============================== PART D ============================== -->
+<section class="part"><div class="label">Part D</div><h1>Working as a team</h1>
+  <p>Talk about the data next to the data, tell the right person, and hand each other ready-made views.</p></section>
+
+<section class="chapter" id="c22">
+  <h1><span class="num">22</span>Comments, @mentions and the bell</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>Notes written on a run, pinned to the exact second (or stretch) and channel they are about. Writing <b>@name</b> tells that person.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>Your team, typing on the run's Comments tab or on a finding.</span></div>
+    <div class="k-prob"><b>The problem</b><span>Test teams discuss problems on WhatsApp and e-mail: "the roll thing in yesterday's second flight". Weeks later nobody can find which moment it was, or who was told.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>The comment sits on the run at the moment it is about, shows on the timeline, and the mentioned person's bell lights up; one click takes them to that second.</span></div>
+    <div><b>Who uses it</b><span>Every member who can read the run (analysts too). External viewers cannot.</span></div>
+  </div>
+  <div class="story">During hover the hexacopter's roll goes past 5°. The engineer moves the cursor to that moment, writes "roll goes past 5 degrees, see TP-2. @lead can you check the props?" and posts.
+    The lead's bell shows a red 1. The lead clicks it and lands on the same run at the same second, with the plots already zoomed there.</div>
+  <figure><img src="img/90-comments.png"><figcaption>The Comments tab of a run.</figcaption></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Comments</b> tab, with how many there are.</li>
+    <li><b class="n">2</b><b>The moment</b> the comment is pinned to. Click it to jump there: the plots zoom to it and the cursor moves.</li>
+    <li><b class="n">3</b><b>@lead</b>: a mention, highlighted. That person was told.</li>
+    <li><b class="n">4</b><b>Write here</b>. Type <b>@</b> and the first letters of a name: a list of program members appears (picture below).</li>
+    <li><b class="n">5</b><b>Pin to</b>: <i>at the cursor</i> (one moment), <i>on the zoomed window</i> (a stretch), or <i>whole run</i>.</li>
+    <li><b class="n">6</b><b>About channel</b>: optionally name the channel; jumping there also plots it.</li>
+    <li><b class="n">7</b><b>Post</b> (or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>).</li>
+    <li><b class="n">8</b><b>Blue tick on the timeline</b>: every pinned comment is marked, next to the vehicle's own events.</li>
+  </ol>
+  <div class="grid2">
+    <figure><img src="img/90b-mention.png"><figcaption>Typing @ lists the program's members. <kbd>Enter</kbd> or a click picks one.</figcaption></figure>
+    <figure><img src="img/91-bell.png"><figcaption>The person mentioned: the bell (1) shows a count; each mention (2) says who, where and what; <b>Mark all read</b> (3).</figcaption></figure>
+  </div>
+  <h2>Step by step</h2>
+  <ol class="steps">
+    <li>Open the run and put the cursor on the moment (click the timeline), or drag over a stretch on a chart and pick <b>@ Tell the team</b>: that jumps straight to step 3.</li>
+    <li>Open the <b>Comments</b> tab, choose <b>Pin to</b>, optionally the channel.</li>
+    <li>Write the comment; type <b>@</b> to mention a teammate; <b>Post</b>.</li>
+    <li>The mentioned person clicks their bell → lands on the run at that moment.</li>
+  </ol>
+  <h2>Team chat: one place for the whole program</h2>
+  <p>Open the program, then <b>Team chat</b> in its top menu. It shows every comment on the program's runs (each with a link that opens the run at its moment)
+    and messages written to the whole program. Write in the box at the bottom; type <b>@</b> to tag someone; <b>Send</b> (or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>).
+    A tagged person's bell opens the team chat. You only see comments on runs you are cleared for.</p>
+  <figure><img src="img/92-team-chat.png"><figcaption><b>Team chat</b> (1) in the program's top menu. A comment from a run links to its moment (2);
+    a tag (3) tells that person. Write to everyone in the box (4). <b>✦ Ask AI about this program</b> (5) opens an AI chat about the program.</figcaption></figure>
+  <h2>Who is told, and who is not</h2>
+  <ul>
+    <li>Only <b>members of the program</b> can be mentioned. External viewers and people outside the program are never told.</li>
+    <li>Nobody is told about a run marked above their <b>clearance</b>. If their clearance is lowered later, the notification disappears too.</li>
+    <li>Mentions also work in <b>finding</b> comments; the bell then opens that finding.</li>
+    <li>Your program's chat (Slack / Mattermost webhook) can be told about new comments, but text from a <b>classified</b> run never leaves REDline.</li>
+    <li>You can delete your own comments; program leads and engineers can delete anyone's. Every comment is in the audit log.</li>
+  </ul>
+</section>
+
+<section class="chapter" id="c23">
+  <h1><span class="num">23</span>Workbooks, reports and SQL</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>A saved set of channels to plot, named, reusable on every run of the program, and shareable as a link.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>The channels you selected on a run.</span></div>
+    <div class="k-prob"><b>The problem</b><span>After every flight each engineer searches the same 5 channels out of 2,870 again. Telling a colleague "look at these" takes a paragraph.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Save the view once; apply it to any run in one click; send a link that opens any run with exactly those plots.</span></div>
+    <div><b>Who uses it</b><span>Anyone can save; the author or a program lead / engineer can update.</span></div>
+  </div>
+  <figure><img src="img/92-workbook.png"><figcaption>A run with the "Hover check" workbook applied and one more channel ticked.</figcaption></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Workbook…</b>: apply a saved set of channels to this run.</li>
+    <li><b class="n">2</b><b>Update "Hover check"</b>: appears when you change the channels of the applied workbook; saves the new set into it.</li>
+    <li><b class="n">3</b><b>Copy link</b>: a link that opens this run with the workbook. Paste it in a comment, a chat or an e-mail.</li>
+    <li><b class="n">4</b><b>The channels</b> the workbook selected, plotted together.</li>
+  </ol>
+  <ol class="steps">
+    <li>Tick the channels you always want (e.g. height, roll, pitch), then <b>Save view</b> and give it a name.</li>
+    <li>On the next flight, choose it in <b>Workbook…</b>: the same plots in one click.</li>
+    <li>Changed your mind? Tick or untick channels and press <b>Update</b>.</li>
+    <li>Need a colleague to look? <b>Copy link</b> and send it.</li>
+  </ol>
+  <div class="tip">Workbooks match channels by name, so they work on every run of the same kind of vehicle. If a channel is missing in a run, REDline says how many.</div>
+  <h2>Build your own page: the Workbook tab</h2>
+  <p>On a run, open the <b>Workbook</b> tab and pick from <b>+ Add panel…</b>. Choose the channels, press <b>Done</b>. Every panel follows the same zoom: drag on a time series and the histogram, the spectrum and the scatter show only that stretch.</p>
+  <figure><img src="img/92b-workbook-panels.png"><figcaption>A workbook with several panels on one flight. <b>✎</b> edits a panel, <b>← →</b> move it, <b>↔</b> changes its width, <b>✕</b> removes it.</figcaption></figure>
+  <table>
+    <tr><th>Panel</th><th>What it answers</th></tr>
+    <tr><td>Time series, Value table</td><td>What happened, and what is each value right now?</td></tr>
+    <tr><td>Histogram</td><td>Which values occur most often?</td></tr>
+    <tr><td>Frequency (PSD)</td><td>At which frequencies does it vibrate? The strongest are named.</td></tr>
+    <tr><td>Scatter X-Y, Scatter 3D</td><td>Does one channel depend on another? Light to dark = early to late. Click a point to go to its moment; drag to turn the 3D one.</td></tr>
+    <tr><td>Bode, Nyquist</td><td>How does an output answer an input at each frequency? Trust it where coherence is near 1.</td></tr>
+    <tr><td>Compare runs</td><td>Lowest, highest, mean and spread of a channel across up to 20 runs.</td></tr>
+    <tr><td>3D points</td><td>What did the lidar or the sonar see?</td></tr>
+    <tr><td>Notes, Map, Video, Events</td><td>Your own text, the track, the video and the log beside the graphs.</td></tr>
+  </table>
+  <p><b>Save as…</b> keeps it for every run in the program. Tabs: <b>+</b> makes one, double-click renames it.</p>
+  <h2>3D points: lidar and seabed</h2>
+  <p>A robot recording with a lidar (ROS bag) or a multibeam sonar file (.kmall) shows its points in 3D on the run's <b>Overview</b>, and as the <b>3D points</b> panel in a workbook. Drag to turn, scroll to zoom.
+    A lidar shows the sweep at the time of the plots' cursor; a seabed shows the whole survey line.</p>
+  <figure><img src="img/cloud-lidar.png"><figcaption>One sweep of a real spinning lidar.</figcaption></figure>
+  <figure><img src="img/cloud-seabed.png"><figcaption>A real seabed measured by a multibeam sonar.</figcaption></figure>
+  <h2>Written reports</h2>
+  <ol class="steps">
+    <li>On a workbook panel press <b>＋ report</b> and choose a report, or make a new one. The graph goes in with the stretch you see now.</li>
+    <li>Open <b>Program → Analysis → Reports</b>, press <b>Edit</b>, add text and captions, move the parts around, <b>Save</b>.</li>
+    <li><b>Print / PDF</b>: in the print window choose “Save as PDF”.</li>
+  </ol>
+  <figure><img src="img/47-report.png"><figcaption>A report with a graph from a workbook.</figcaption></figure>
+  <div class="tip">The graphs are drawn from the data each time, with the run's name and checksum under them. If two people edit at once, the second one to save is told, so nobody's text is lost.</div>
+  <h2>SQL console</h2>
+  <p><b>Program → Analysis → SQL</b> answers questions across all runs, such as “which runs failed a check?”. Pick an example to start. It only reads, and only this program. To query raw values, open <b>Load samples</b> and pick runs and channels first (up to 2 million samples).</p>
+  <figure><img src="img/47-sql.png"></figure>
+  <h2>Any other chart</h2>
+  <p>The <b>Custom chart</b> panel draws what the others do not: a wind rose, a flight envelope with its limit line, a heat map. Start from an example, put the cursor on a name in quotes and pick a channel. Charts are described in Plotly's JSON; they cannot load anything from outside.</p>
+</section>
+
+<!-- ============================== PART E ============================== -->
+<section class="part"><div class="label">Part E</div><h1>Testing</h1>
+  <p>Plan the tests, set the limits, let every run be judged automatically, and prove the requirements were met.</p></section>
+
+<section class="chapter" id="c24">
+  <h1><span class="num">24</span>Test plans, test points and limits</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>The campaign's to-do list. Each test point can carry limits that judge every run automatically.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>Written by the Program Lead; judged on every imported or live run.</span></div>
+    <div class="k-prob"><b>The problem</b><span>Checking "did roll stay within ±5°?" by eye on every flight is slow and gets skipped.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Every sample of every run is checked against every limit, on import and live, with the exact failing moment.</span></div>
+    <div><b>Who uses it</b><span>Program Leads write; Test Engineers close test points.</span></div>
+  </div>
+  <figure><img src="img/30-plans.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Plan name</b> for a new plan.</li>
+    <li><b class="n">2</b><b>Create plan</b>.</li>
+    <li><b class="n">3</b><b>An existing plan</b>: click to open.</li>
+  </ol>
+  <figure><img src="img/31-plan.png"><figcaption>Inside a plan: each test point, its limits, and its verdict on every run.</figcaption></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>A closed test point</b>: TP-1 passed and was signed off. <b>Reopen</b> undoes it.</li>
+    <li><b class="n">2</b><b>A failing test point</b>: TP-2's roll went outside ±5°, so it stays OPEN.</li>
+    <li><b class="n">3</b><b>Sign off</b>: close a test point with the run that proves it.</li>
+    <li><b class="n">4</b><b>Re-run checks</b>: judge every run again (after changing a limit).</li>
+    <li><b class="n">5</b><b>Test report</b>: the printable campaign report.</li>
+    <li><b class="n">6</b><b>Add test point</b>: code, title, requirement, conditions, limits.</li>
+  </ol>
+  <table>
+    <tr><th>Limit</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td>min</td><td>never below</td><td>battery voltage ≥ 21 V</td></tr>
+    <tr><td>max</td><td>never above</td><td>motor temperature ≤ 90 °C</td></tr>
+    <tr><td>range</td><td>stays between two values</td><td>roll between −5° and +5°</td></tr>
+    <tr><td>rate of change</td><td>does not change too fast</td><td>chamber pressure rise ≤ 50 bar/s</td></tr>
+    <tr><td>duration</td><td>a condition lasts long enough</td><td>hover held ≥ 60 s</td></tr>
+  </table>
+  <p>A limit can also apply only in part of a run (for example only while <code>nav_state == 3</code>, hover), and a test point can judge
+    every run of the program (an always-on safety rule) or only the runs linked to it.</p>
+  <h2>Schedule: when can everything happen?</h2>
+  <p>Open <b>Program → Plan → Schedule</b> and press <b>New campaign</b>. List what must be tested and what each test needs; REDline works out the dates.</p>
+  <figure><img src="img/34-schedule.png"><figcaption>A campaign with its plan: one bar per activity, coloured by what it uses.</figcaption></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Find plans</b> (later: <b>Replan from now</b>): gives up to three plans to choose from. <b>Use this plan</b> keeps one.</li>
+    <li><b class="n">2</b><b>The plan</b>, day by day.</li>
+    <li><b class="n">3</b><b>Activities</b>: hours, what each needs, what must come first, its deadline. <b>Add open test points</b> brings them in from your test plans.</li>
+    <li><b class="n">4</b><b>Vehicles, crews, ranges</b>: how many you have, and when one is away.</li>
+  </ol>
+  <p>A vehicle breaks or a range day is lost? Add the time away and press <b>Replan from now</b>. “Fewest changes” moves as little as it can. An activity made from a test point is done when that test point is signed off.
+    Take the plan with you as <b>CSV</b> or a <b>calendar file</b> for Outlook or Google Calendar.</p>
+  <h2>Closing a test point (sign-off)</h2>
+  <ol class="steps"><li>When a run passes, choose <b>Sign off</b>.</li><li>Pick the proving run and write a note.</li>
+    <li>REDline records who, when, and the fingerprint of the run's original file.</li></ol>
+</section>
+
+<section class="chapter" id="c25">
+  <h1><span class="num">25</span>Requirements and the verification matrix</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>The customer's requirements (GSQR, QR, specification lines), each tied to the test points that prove it, with a live status.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>The customer's Excel / CSV sheet or a ReqIF export from DOORS, Polarion, Codebeamer, Enterprise Architect, Capella.</span></div>
+    <div class="k-prob"><b>The problem</b><span>"Which requirements are proved, and by which test?" is a spreadsheet kept by hand, always out of date.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Import the sheet; link test points (automatically when the code is named, otherwise one click from a suggestion); the matrix updates itself after every run.</span></div>
+    <div><b>Who uses it</b><span>Program Leads, QA, the customer's reviewer.</span></div>
+  </div>
+  <figure><img src="img/32-requirements.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Summary</b>: essential and desirable requirements verified, failed, in progress, not covered.</li>
+    <li><b class="n">2</b><b>Import requirements</b>: Excel, CSV or ReqIF. No retyping.</li>
+    <li><b class="n">3</b><b>Evidence pack</b>: one signed zip for the reviewer (chapter 26).</li>
+    <li><b class="n">4</b><b>Export CSV</b>.</li>
+    <li><b class="n">5</b><b>Printable report</b>.</li>
+    <li><b class="n">6</b><b>A verified requirement</b>: its test point passed and was closed; the proving run's fingerprint is shown.</li>
+    <li><b class="n">7</b><b>A requirement still open</b>.</li>
+  </ol>
+  <h2>Linking test points to requirements</h2>
+  <p>A test point that <b>names a requirement code</b> in its code, title or conditions (for example "Verifies GSQR-02") is linked automatically when created.
+    For the others, the matrix lists them under <b>Test points not traced to a requirement</b> with the requirements they most likely verify.</p>
+  <figure><img src="img/93-trace.png"><figcaption>An untraced test point and its suggestion.</figcaption></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Test points not traced</b>: every test point that proves nothing yet.</li>
+    <li><b class="n">2</b><b>The test point</b>: TP-4 "Endurance flight at MTOW, 25 minutes".</li>
+    <li><b class="n">3</b><b>Likely verifies</b>: GSQR-03 "Endurance at MTOW", and why: the words they share (endurance, 25, mtow).</li>
+    <li><b class="n">4</b><b>Link</b>: one click; the matrix updates.</li>
+  </ol>
+  <div class="story">On the real NIST SP 800-171 security sheet (109 requirements), a test point titled "Account lockout after repeated unsuccessful logon attempts"
+    gets requirement 3.1.8 "Limit unsuccessful logon attempts" as the first suggestion. The suggestions come from the words of your own requirement sheet:
+    nothing is hard-coded.</div>
+  <h2>Importing a requirements sheet</h2>
+  <p>Your sheet needs one column with an ID (<i>ID</i>, <i>Identifier</i>, <i>Req ID</i>, <i>Number</i>) and one with the text or a title
+    (<i>Requirement</i>, <i>Text</i>, <i>Description</i>, <i>Title</i>). Title rows above the header are fine. Importing an updated sheet again adds only new IDs.</p>
+</section>
+
+<section class="chapter" id="c26">
+  <h1><span class="num">26</span>Debrief and evidence pack</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>Debrief: one page right after a test. Evidence pack: one signed zip proving the whole campaign.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>The run's checks, AI findings, what changed, similar past cases; for the pack: the matrix, reports, audit trail and file fingerprints.</span></div>
+    <div class="k-prob"><b>The problem</b><span>Writing the post-test summary and assembling proof for the customer take days, and the customer must trust you did not change anything.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Both are produced in one click. The pack is signed: the reviewer verifies it with ordinary tools; changing one cell makes verification fail.</span></div>
+    <div><b>Who uses it</b><span>Test Engineers (debrief), Program Leads and reviewers (pack).</span></div>
+  </div>
+  <figure><img src="img/ext-debrief.png"><figcaption>A debrief of a real flight: failing test points first, then AI findings, changes, similar cases, trends, events.</figcaption></figure>
+  <p>On the Requirements page, <b>Evidence pack</b> downloads the zip. The reviewer runs the included <code>verify.sh</code>:</p>
+  <pre>sh verify.sh
+→ evidence pack verified</pre>
+</section>
+
+<section class="chapter" id="c27">
+  <h1><span class="num">27</span>Test cards, procedures, findings, FRACAS</h1>
+  <table>
+    <tr><th style="width:20%">Page (Program → Plan, Issues)</th><th>What it is</th><th>The problem it solves</th></tr>
+    <tr><td><b>Test cards</b></td><td>The card a crew follows for one sortie, linked to the recorded run.</td><td>Paper cards get lost and are never matched to the data.</td></tr>
+    <tr><td><b>Procedures</b></td><td>Step-by-step checklists run on a tablet; each step ticked and time-stamped.</td><td>"Was the arming check done before the motor was installed?" now has a timestamped answer.</td></tr>
+    <tr><td><b>Findings</b></td><td>A problem tied to a run and a moment, with comments (and @mentions) and a status.</td><td>Problems noticed in a debrief meeting are forgotten by the next week.</td></tr>
+    <tr><td><b>FRACAS</b></td><td>Failure report → root cause → corrective action → verification, until closed.</td><td>Failures recur because nobody closed the loop.</td></tr>
+  </table>
+  <p class="small" style="font-size:9.5pt;color:#555">In each picture: <b style="color:#e00">1</b> = the tab, <b style="color:#e00">2</b> = where you type a new item, <b style="color:#e00">3</b> = the button that adds it.</p>
+  <div class="grid2">
+    <figure><img src="img/33-test-cards.png"><figcaption>Test cards</figcaption></figure>
+    <figure><img src="img/33-procedures.png"><figcaption>Procedures</figcaption></figure>
+    <figure><img src="img/33-findings.png"><figcaption>Findings</figcaption></figure>
+    <figure><img src="img/33-fracas.png"><figcaption>FRACAS</figcaption></figure>
+  </div>
+  <h2>Procedures that ask, wait and check the data</h2>
+  <p>Open a procedure and press <b>Edit steps</b>. A step can ask the operator to fill in fields (a number with its allowed range, a choice, a tick box, text), wait a set time, need the data to say something (<i>tank.pressure &lt; 0.2</i>), start the next step by itself, or refuse to be skipped. The server checks all of it: a step cannot pass with a value out of range.</p>
+  <p>Every change makes a new version; older ones can be brought back. A finished procedure can be saved as a CSV record: who, when, the answers and what the data said.</p>
+</section>
+
+<section class="chapter" id="c28">
+  <h1><span class="num">28</span>Static fire (rocket motors)</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>The motor test report: ignition, burnout, total impulse, burn time, peak and average thrust, chamber pressure, spectrum, motor-to-motor compare.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>The test stand's load cell and pressure transducer: DAQ file (CSV, TDMS, HDF5, MDF4), a RASP <code>.eng</code> curve, or live from the stand's PLC (OPC UA).</span></div>
+    <div class="k-prob"><b>The problem</b><span>Each firing's numbers are worked out by hand in a spreadsheet, differently by each engineer; separate loggers have separate clocks.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>The same numbers, the same way, for every firing; a second logger is lined up automatically on the ignition rise; firings overlay from their own ignition.</span></div>
+    <div><b>Who uses it</b><span>Propulsion engineers.</span></div>
+  </div>
+  <figure><img src="img/50-static.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Static fire tab</b>: on any run with thrust data.</li>
+    <li><b class="n">2</b><b>Key numbers</b>: total impulse, burn time, peak and average thrust, motor class, chamber pressure.</li>
+    <li><b class="n">3</b><b>The firing curve</b>, from ignition.</li>
+    <li><b class="n">4</b><b>Static fire report</b>: printable, with the raw file's fingerprint.</li>
+  </ol>
+  <figure><img src="img/51-static-compare.png"><figcaption>Motor-to-motor compare: tick other firings to overlay them from their own ignition.</figcaption></figure>
+</section>
+
+<!-- ============================== PART F ============================== -->
+<section class="part"><div class="label">Part F</div><h1>Live tests</h1>
+  <p>Watch the data while the test is happening, with alarms the moment something goes wrong.</p></section>
+
+<section class="chapter" id="c29">
+  <h1><span class="num">29</span>Connect your applications</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>A one-time setting in the software you already use, so its data streams into REDline whenever it runs.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>Ground stations (QGroundControl, Mission Planner, MAVProxy), autopilots, chart plotters, AIS receivers, instruments (Road 2 and 4, chapter 3).</span></div>
+    <div class="k-prob"><b>The problem</b><span>During a test the data is only on the ground station screen; after the test it is a file someone may forget to copy.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>REDline <b>listens</b>: anything sending to it shows up within a second, is recorded as a run and checked live.</span></div>
+    <div><b>Who uses it</b><span>Test Engineers, once per application.</span></div>
+  </div>
+  <figure><img src="img/60-connect.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Program → Data → Connect apps</b>: an application connected here belongs to this program.</li>
+    <li><b class="n">2</b><b>Listening</b>: REDline is ready to receive.</li>
+    <li><b class="n">3</b><b>An application</b>: its card shows what it is doing (recording, waiting, stopped).</li>
+    <li><b class="n">4</b><b>Connect</b>: shows the one setting to change in that application.</li>
+  </ol>
+  <figure><img src="img/61-connect-card.png"><figcaption>After clicking Connect: the exact setting for that application.</figcaption></figure>
+  <h2>Example: QGroundControl (PX4 / ArduPilot drones)</h2>
+  <ol class="steps">
+    <li>In QGroundControl open <b>Application Settings → MAVLink</b>.</li>
+    <li>Turn on <b>MAVLink forwarding</b>, enter <code>&lt;REDline server&gt;:14550</code>.</li>
+    <li>Fly. The vehicle appears at the top of the program, under <b>Live now</b>, and is recorded.</li>
+    <li>Next time, just fly: REDline remembers the application and records into the same program by itself. <b>Disconnect</b> ends that.</li>
+  </ol>
+  <p>Something is already sending and nobody connected it? Every program shows it at the top with one button: <b>Connect to this program</b>.
+    An application belongs to one program at a time.</p>
+  <figure><img src="img/99-connect-ros.png"><figcaption>The Flight group: ground stations, autopilots, and ROS robots (1).</figcaption></figure>
+  <table>
+    <tr><th>Application</th><th>Setting</th></tr>
+    <tr><td>Mission Planner</td><td>Ctrl+F → MAVLink → forward UDP to <code>&lt;server&gt;:14550</code></td></tr>
+    <tr><td>MAVProxy / mavlink-router</td><td><code>--out=udp:&lt;server&gt;:14550</code></td></tr>
+    <tr><td>PX4 (companion or SITL)</td><td><code>mavlink start -o 14550 -t &lt;server&gt;</code></td></tr>
+    <tr><td>OpenCPN, Signal K, AIS receiver</td><td>NMEA over UDP to <code>&lt;server&gt;:10110</code></td></tr>
+    <tr><td>ROS robot</td><td>Start rosbridge on the robot; REDline connects to it (chapter 30).</td></tr>
+    <tr><td>PLC / test-stand controller</td><td>OPC UA: REDline connects to it (chapter 30).</td></tr>
+    <tr><td>MQTT sensors / gateways</td><td>REDline subscribes to your broker (chapter 30).</td></tr>
+    <tr><td>Bench instruments, NI DAQ, LabJack</td><td>The card gives a ready script for the lab PC; or push over HTTP (Telegraf, curl, Python, MATLAB).</td></tr>
+  </table>
+  <figure><img src="img/ext-connect-script.png"><figcaption>A bench instrument card: a ready-made script for the lab PC.</figcaption></figure>
+  <h2>Every application you can connect: what it is and why it helps</h2>
+  <p>Connect apps shows the applications of the program's sector (chapter 10). A connected application always keeps its card.
+    The <b>Why it helps</b> column is the reason to connect it instead of copying files after the test.</p>
+  <table>
+    <tr><th>Application</th><th>What it is</th><th>What REDline gets</th><th>Why it helps</th></tr>
+    <tr><th colspan="4">Flight: drones and robots</th></tr>
+    <tr><td>QGroundControl</td><td>Ground station for PX4 and ArduPilot drones</td><td>Every MAVLink message the vehicle sends, live</td><td>The flight is recorded and checked while it flies, not after someone copies the SD card.</td></tr>
+    <tr><td>Mission Planner</td><td>ArduPilot ground station (Windows)</td><td>Same as QGroundControl</td><td>Teams that fly ArduPilot keep their usual tool; REDline records next to it.</td></tr>
+    <tr><td>MAVProxy / mavlink-router</td><td>Forwards telemetry from a radio or companion computer</td><td>The vehicle's telemetry, even with no ground station open</td><td>Works on a range box or a companion computer with no screen.</td></tr>
+    <tr><td>PX4 autopilot / SITL, ArduPilot / ArduSub SITL</td><td>The flight controller itself, or its simulator</td><td>Telemetry straight from the autopilot</td><td>Simulator runs and real flights land in the same program, so they can be compared.</td></tr>
+    <tr><td>ROS 2 / ROS robot</td><td>Robots that publish topics (rosbridge)</td><td>Every topic, with the same channel names as a bag file</td><td>A live robot test and its recorded bag look identical in REDline.</td></tr>
+    <tr><th colspan="4">Maritime</th></tr>
+    <tr><td>OpenCPN</td><td>Chart plotter on the bridge laptop</td><td>NMEA: position, heading, speed, depth, wind</td><td>The vessel's track and conditions sit on the same timeline as the test data.</td></tr>
+    <tr><td>Signal K server</td><td>The boat's data hub</td><td>Everything the boat's network carries</td><td>One connection gives all onboard sensors at once.</td></tr>
+    <tr><td>AIS receiver</td><td>dAISy, rtl-ais or a transponder with network output</td><td>Nearby ships and their positions</td><td>Shows who else was in the area during a sea trial.</td></tr>
+    <tr><td>AIS traffic (Digitraffic)</td><td>Public ship traffic feed (Finnish / Baltic waters)</td><td>Live ship positions, no setup</td><td>A ready live feed to try REDline at sea without any hardware.</td></tr>
+    <tr><th colspan="4">Air picture</th></tr>
+    <tr><td>ADS-B traffic (OpenSky)</td><td>Public aircraft positions</td><td>Live aircraft over the range, no setup</td><td>Shows which aircraft were near the range during a test.</td></tr>
+    <tr><th colspan="4">Range, files and space</th></tr>
+    <tr><td>Flight-test and range network capture</td><td>Wireshark / tcpdump .pcap of DIS, iNET-X, IENA or Chapter 10 UDP</td><td>The range's own data: PCM, MIL-STD-1553, ARINC 429</td><td>Avionics bus data is decoded with the program's ICD instead of by hand.</td></tr>
+    <tr><td>Spacecraft telemetry (CCSDS)</td><td>Ground-station packet files with the mission's XTCE or ITOS dictionary</td><td>Every telemetry point in engineering units</td><td>Spacecraft data is read with the mission's own dictionary.</td></tr>
+    <tr><td>PX4 Flight Review / web address</td><td>A server that holds flight logs, or any link</td><td>The log files, pulled by REDline</td><td>Logs already on a review server do not need to be downloaded and uploaded again.</td></tr>
+    <tr><td>Edge agent</td><td>REDline's small program on a range laptop (chapter 32)</td><td>Files and MAVLink captured offline, sent when the link is up</td><td>Nothing is lost at a range with no network or a bad link.</td></tr>
+    <tr><td>Drop files</td><td>Upload in the browser</td><td>ULog, tlog, CAN, MDF4, HDF5, Parquet, NMEA, Chapter 10, TDMS, ROS bags, video, CSV</td><td>Any recording becomes plots and checks in seconds (chapter 14).</td></tr>
+    <tr><th colspan="4">Instruments</th></tr>
+    <tr><td>NI DAQ (cDAQ, PXI, USB)</td><td>National Instruments data acquisition</td><td>Live channels via NI-DAQmx, or the .tdms log after the test</td><td>Test-stand sensors (pressure, thrust, strain) are checked against limits live.</td></tr>
+    <tr><td>Bench instruments (SCPI)</td><td>Keysight, Tektronix, Rohde &amp; Schwarz, Rigol, Keithley, Siglent meters and supplies</td><td>Readings pushed by a ready script on the lab PC</td><td>Bench readings are kept with the test instead of written down by hand.</td></tr>
+    <tr><td>LabJack T-series</td><td>T4 / T7 / T8 data loggers</td><td>Hardware-timed streams</td><td>Low-cost lab sensors join the same program as the vehicle data.</td></tr>
+    <tr><th colspan="4">Lab and scripts</th></tr>
+    <tr><td>OPC UA server</td><td>PLCs, test-stand controllers, SCADA</td><td>Values as they change, with the PLC's timestamps and units (chapter 30)</td><td>Test-stand and plant data is recorded without exporting anything.</td></tr>
+    <tr><td>MQTT broker</td><td>Mosquitto, EMQX, HiveMQ, sensor gateways</td><td>Every message on the topics you choose (chapter 30)</td><td>IoT sensors and gateways stream in with no code.</td></tr>
+    <tr><td>JSBSim (live)</td><td>Flight dynamics simulator</td><td>Every property you list, on the simulator's clock</td><td>Watch the model's prediction live during a test.</td></tr>
+    <tr><td>Simulation: JSBSim, X-Plane, Simulink, Gazebo</td><td>Simulator output files</td><td>The simulated run, imported like a test</td><td>Predicted against measured, side by side (chapter 19).</td></tr>
+    <tr><td>Python, LabVIEW, MATLAB, Telegraf</td><td>Your own scripts and tools</td><td>Anything that can send a line of data over HTTP</td><td>In-house tools feed REDline without a special connector.</td></tr>
+    <tr><td>Any other live source</td><td>DIS, iNET-X, IENA, Chapter 10 UDP, dump1090, a MAVLink or NMEA port, or a replayed run</td><td>Whatever that source sends</td><td>Covers equipment that has no card of its own.</td></tr>
+    <tr><td>Power BI, Tableau, Excel (OData)</td><td>Business and reporting tools</td><td>They read REDline: runs, checks, findings, channel statistics</td><td>Managers get their reports from the real test results.</td></tr>
+    <tr><td>Grafana, NASA Open MCT</td><td>Dashboards and mission-control screens</td><td>They read REDline's programs, runs and channels (chapter 34)</td><td>Teams keep the screens they know, fed by REDline.</td></tr>
+    <tr><th colspan="4">Team tools (Program → Settings → API keys &amp; imports)</th></tr>
+    <tr><td>GitLab</td><td>Code and merge requests</td><td>Issues, merge requests and commits</td><td>The software change behind a new behaviour shows next to the data.</td></tr>
+    <tr><td>Jira</td><td>Issue tracker</td><td>Issues of the projects you choose</td><td>A finding shows whether someone already reported it.</td></tr>
+    <tr><td>Confluence</td><td>Team wiki</td><td>Pages of the spaces you choose, as plain text</td><td>The AI and the engineer see what the team already wrote down.</td></tr>
+    <tr><td>Mattermost</td><td>Team chat</td><td>Messages of your channels</td><td>What was said during the test is kept with the test.</td></tr>
+    <tr><td>SharePoint, Microsoft Teams, Slack</td><td>Documents and chat (cloud)</td><td>Listed, not yet switched on</td><td>Shown so teams know they are coming; enabled once tested on a real account.</td></tr>
+  </table>
+  <p class="small">Team tools are read only: REDline keeps an index and never writes to them. A run shows the items that share its own words (its name, vehicle and the channels that broke) and are close to it in time. Disconnecting deletes the index; nothing changes in the tool.</p>
+</section>
+
+<section class="chapter" id="c30">
+  <h1><span class="num">30</span>Live from PLCs, brokers and robots</h1>
+  <p class="lead">Three kinds of equipment do not send data anywhere by themselves: they wait to be asked. For these, REDline is the one that connects.
+    You give it the address; it connects, subscribes, and keeps reconnecting if the link drops.</p>
+  <figure><img src="img/98-connect-new.png"><figcaption>Connect apps → Lab &amp; scripts: OPC UA (1), MQTT (2), Grafana (3, chapter 34), Python / LabVIEW / MATLAB (4).</figcaption></figure>
+  <h2>OPC UA: PLCs, test-stand controllers, SCADA</h2>
+  <div class="fbox">
+    <div><b>What it is</b><span>Reading the values a PLC publishes, as they change, with the PLC's own timestamps and units.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>The OPC UA server built into most modern PLCs and SCADA systems (Siemens, Beckhoff, B&amp;R, Rockwell…), on the plant network.</span></div>
+    <div class="k-prob"><b>The problem</b><span>Test-stand values (thrust, pressure, temperatures, valve states) live in the PLC; getting them out usually needs a vendor tool or a custom bridge.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Give the endpoint; REDline finds every numeric variable itself (or the ones you list), reads their engineering units, and records them live.</span></div>
+    <div><b>Who uses it</b><span>Test-stand and propulsion engineers.</span></div>
+  </div>
+  <figure><img src="img/96-live-opcua.png"><figcaption>Connect apps → OPC UA server → Connect.</figcaption></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Endpoint</b>: <code>opc.tcp://&lt;plc&gt;:4840</code>, from the PLC's configuration.</li>
+    <li><b class="n">2</b><b>Nodes</b>: leave empty to take every numeric variable (up to 500), or list NodeIds like <code>ns=2;s=Thrust</code>.</li>
+    <li><b class="n">3</b><b>Connect &amp; record</b>. User name and password, if the server needs them, are stored encrypted.</li>
+  </ol>
+  <div class="story">A test-stand controller publishes six sensor values 20 times a second. REDline was given only its address: it browsed the server,
+    found the variables, read their units (m/s², rad/s) and recorded 226 samples per channel in 12 s, on the controller's own timestamps,
+    every value one the controller had served.</div>
+  <h2>MQTT: sensors, gateways, IoT</h2>
+  <div class="fbox">
+    <div><b>What it is</b><span>Subscribing to topics on your MQTT broker and turning each message's numbers into channels.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>Devices and gateways publishing to a broker (Mosquitto, EMQX, HiveMQ, or a PLC's built-in broker).</span></div>
+    <div class="k-prob"><b>The problem</b><span>Sensor messages fly through the broker and are gone; nobody can plot last Tuesday's test.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>REDline subscribes and records. It understands JSON (nested values become <code>topic.key</code>; a <code>ts</code> / <code>time</code> field is the sample time), InfluxDB line protocol, and plain numbers.</span></div>
+    <div><b>Who uses it</b><span>Engineers with networked sensors.</span></div>
+  </div>
+  <figure><img src="img/95-live-mqtt.png"><figcaption>Connect apps → MQTT broker → Connect.</figcaption></figure>
+  <ol class="legend one">
+    <li><b class="n">1</b><b>Broker</b>: <code>host:1883</code> (tick <b>TLS</b> for an encrypted broker, usually port 8883).</li>
+    <li><b class="n">2</b><b>Topics</b>: <code>#</code> for everything, or e.g. <code>stand/#, plant/line1/+</code>.</li>
+    <li><b class="n">3</b><b>User</b>: if the broker needs a login.</li>
+    <li><b class="n">4</b><b>Password</b>: stored encrypted, never shown again.</li>
+    <li><b class="n">5</b><b>Connect &amp; record</b>.</li>
+  </ol>
+  <table>
+    <tr><th>Message on topic <code>stand/imu</code></th><th>Becomes</th></tr>
+    <tr><td><code>{"ts": 1797000000.25, "accel": {"x": 1.10, "z": -9.63}}</code></td><td>channels <code>stand/imu.accel.x</code>, <code>stand/imu.accel.z</code> at the given time</td></tr>
+    <tr><td><code>gyro,axis=body x=-0.0019 1797000000500000000</code></td><td><code>stand/imu.gyro.body.x</code></td></tr>
+    <tr><td><code>-9.63</code></td><td><code>stand/imu</code> at the moment it arrived</td></tr>
+  </table>
+  <h2>ROS 1 / ROS 2 robots: rosbridge</h2>
+  <div class="fbox">
+    <div><b>What it is</b><span>Every topic of a running robot, live, with the same channel names as when you import its recorded bag.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>The robot's rosbridge server (the standard ROS web bridge, port 9090), on the robot or its companion computer.</span></div>
+    <div class="k-prob"><b>The problem</b><span>Watching a robot test live usually needs a ROS installation on the observer's laptop.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>No ROS on REDline's side: it lists the topics, subscribes, and uses each message's own timestamp.</span></div>
+    <div><b>Who uses it</b><span>Autonomy and robotics teams.</span></div>
+  </div>
+  <figure><img src="img/97-live-ros.png"><figcaption>Connect apps → ROS 2 / ROS robot → Connect.</figcaption></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>rosbridge host</b>: <code>robot:9090</code>. On the robot: <code>ros2 launch rosbridge_server rosbridge_websocket_launch.xml</code>.</li>
+    <li><b class="n">2</b><b>ROS topics</b>: leave empty for every topic, or list e.g. <code>/imu/data, /fix</code>.</li>
+    <li><b class="n">3</b><b>Connect &amp; record</b>.</li>
+  </ol>
+  <div class="story">An autonomous shuttle's IMU, GPS fix and odometry, replayed by a real ROS 2 system, arrived live in REDline as 65 channels with exactly the names and
+    units the recorded bag has, every value one the bag contains.</div>
+</section>
+
+<section class="chapter" id="c31">
+  <h1><span class="num">31</span>Live operations</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>The test conductor's screen: every running feed, live plots, live limit checks and live AI alerts.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>Any live feed of chapters 29–30, or a replay of an old run for rehearsal.</span></div>
+    <div class="k-prob"><b>The problem</b><span>A limit is broken during the test and nobody notices until the debrief, when the hardware may already be damaged.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Test-plan limits are checked on the live data, and the AI compares the feed with this vehicle's normal every 2 seconds: alerts appear immediately.</span></div>
+    <div><b>Who uses it</b><span>Test conductors, range safety, engineers.</span></div>
+  </div>
+  <figure><img src="img/64-live-ops.png"><figcaption>Program → Data → Live &amp; logs: one page for everything the program's applications send and sent.</figcaption></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Live now</b>: a card per application with its newest values. Click it for the full live view.</li>
+    <li><b class="n">2</b><b>+ Connect app</b>: add another application (chapter 29).</li>
+    <li><b class="n">3</b><b>Logs &amp; recordings</b>: uploaded logs and finished live recordings.</li>
+  </ol>
+  <h2>Other sources, and replaying an old run</h2>
+  <figure><img src="img/62-live-start.png"><figcaption>Connect apps → Any other live source.</figcaption></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Source</b>: MAVLink UDP, HTTP push, NMEA, Signal K, ADS-B, AIS, MQTT, OPC UA, ROS, or <i>Replay</i> (an old run played live, for training).</li>
+    <li><b class="n">2</b><b>Run to replay</b> (Replay only) or the source's address / port.</li>
+    <li><b class="n">3</b><b>Name</b>, e.g. "Sortie 14 hover".</li>
+    <li><b class="n">4</b><b>Connect &amp; record</b>.</li>
+  </ol>
+  <h2>The live view</h2>
+  <figure><img src="img/63-live-view.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>streaming</b>: data is arriving.</li>
+    <li><b class="n">2</b><b>Stop &amp; save run</b>: ends this recording and turns it into an ordinary run. The application stays connected.</li>
+    <li><b class="n">3</b><b>Live values</b>, updating continuously.</li>
+    <li><b class="n">4</b><b>Live plots</b> with live limit checks and AI alerts.</li>
+  </ol>
+  <h2>Alerts that do not cry wolf</h2>
+  <p>On a test point's limit you can set how serious it is, how long it must last before it alerts, and how long it must be fine before it can alert again.
+    <b>🔔 Mute…</b> stops a limit's messages to Slack, Teams, PagerDuty or Opsgenie for 15 minutes up to 7 days. The live screen always keeps showing the redline.</p>
+  <h2>Live cameras</h2>
+  <p>Open <b>Program → Data → Cameras</b> and add one. Either the camera sends to REDline (you get an address with its own key, shown once), or REDline fetches an IP camera from its RTSP address. The picture shows beside the live plots, about 2 seconds behind.</p>
+  <figure><img src="img/93-cameras.png"><figcaption>A camera sending live. Set it to H.264 with a key frame every 1 to 2 seconds.</figcaption></figure>
+  <p>While a live run records, its cameras are recorded too. When you stop the run, the video is on it, lined up in time with the plots.</p>
+</section>
+
+<section class="chapter" id="c32">
+  <h1><span class="num">32</span>Edge agent (the range laptop)</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>A small program on the range laptop or ground station that keeps every log and uploads it when the link allows.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>A folder the ground station writes logs into, or a UDP / serial telemetry link.</span></div>
+    <div class="k-prob"><b>The problem</b><span>At the range the network is slow or missing; big uploads fail halfway; logs get lost.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Stores locally first, uploads in small checksummed pieces that resume, respects a bandwidth cap, proves its identity with a signed key.</span></div>
+    <div><b>Who uses it</b><span>Range teams, with the IT admin for enrolment.</span></div>
+  </div>
+  <ol class="steps"><li>Program → <b>Data → Edge devices</b>: register a device; copy its one-time code.</li>
+    <li>On the laptop: <code>redline-edge enroll --server https://&lt;server&gt; --code &lt;code&gt;</code>, then <code>redline-edge watch &lt;folder&gt;</code>.</li>
+    <li>Logs dropped into the folder appear in REDline as soon as the link allows.</li></ol>
+  <figure><img src="img/44-devices.png"><figcaption>Edge devices of a program.</figcaption></figure>
+</section>
+
+<!-- ============================== PART G ============================== -->
+<section class="part"><div class="label">Part G</div><h1>AI and your other tools</h1>
+  <p>The AI analyst, and how Grafana, MATLAB and scripts use REDline.</p></section>
+
+<section class="chapter" id="c33">
+  <h1><span class="num">33</span>Ask AI</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>REDline AI, an analyst that runs on your own machine: it finds problems on its own and answers questions in plain language.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>Your runs, compared with earlier runs of the same asset; findings engineers already judged; what changed; similar past cases; linked team messages.</span></div>
+    <div class="k-prob"><b>The problem</b><span>Faults nobody wrote a limit for go unnoticed; and a chatbot that guesses is dangerous in a test report.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>It learns each asset's normal from your own data (nothing hard-coded), and every claim in its answers must cite a numbered piece of evidence that REDline checks.</span></div>
+    <div><b>Who uses it</b><span>Everyone. With REDline AI no data leaves your own machine. You can also use your own key from an AI company (section 4).</span></div>
+  </div>
+  <div class="simple">After the first installation REDline AI still has to be prepared: it is a big download that runs in the background. Until it is ready, Ask AI says how far it is. Everything else works meanwhile, and so does your own AI key.</div>
+  <h2>1. It finds problems before you do</h2>
+  <p>Every run is compared with earlier runs of the same vehicle and with how its channels normally move together. The red number on <b>Ask AI</b>
+    counts runs with problems nobody has reviewed yet.</p>
+  <figure><img src="img/74-ai.png"><figcaption>Click Ask AI (1). The panel (2) lists problems by run, and has the chat.</figcaption></figure>
+  <figure style="width:46%"><img src="img/ext-ai-problems.png"><figcaption>Problems: each finding with its time, channels and a link to the moment.</figcaption></figure>
+  <div class="tip">Mark findings <b>✓ Real fault</b> or <b>✗ Normal</b> on the run's Overview. The AI learns from it and gets quieter about harmless things.</div>
+  <h2>Ask about a whole program, or one stretch of a chart</h2>
+  <ul>
+    <li><b>✦ Ask AI about this program</b>, under the program's name, opens a new chat about that program. The AI is told its runs and open findings,
+      so you can ask <i>"How is this program going?"</i> or <i>"Which runs have problems?"</i> straight away.</li>
+    <li>On a run, drag over a stretch of any chart and pick <b>✦ Ask AI</b> (chapter 17): your question is sent with that stretch's exact times.</li>
+  </ul>
+  <h2>2. It answers questions, and shows its evidence</h2>
+  <p>Ask <i>"Why did the hexa lose altitude at 7:20?"</i> or <i>"What should we check before flying again?"</i>. Before answering, REDline hands the AI
+    a numbered set of <b>evidence cards</b>:</p>
+  <table>
+    <tr><th style="width:12%">Card</th><th>What it holds</th></tr>
+    <tr><td><b>E1, E2…</b></td><td>The findings, <b>in the order they started</b>. The first one to go wrong is marked as the likely cause; later ones as likely symptoms. What an engineer already decided about a finding is kept on it.</td></tr>
+    <tr><td><b>C1, C2…</b></td><td>What changed since the previous run of this vehicle (parameters, firmware, hardware), and values never flown before in a clean run.</td></tr>
+    <tr><td><b>S1, S2…</b></td><td>Similar past cases, with what engineers found and fixed then.</td></tr>
+    <tr><td><b>T1, T2…</b></td><td>Related team messages, issues and commits.</td></tr>
+  </table>
+  <p>The AI must cite a card for every claim, like <i>"the barometer stopped first [E1]; the failsafe followed [E2]; the same pattern was a loose cable last month [S1]"</i>.
+    Under each answer REDline shows whether it kept to that:</p>
+  <table>
+    <tr><th>Label under the answer</th><th>Meaning</th></tr>
+    <tr><td><span style="color:#1a7f37;font-weight:700">✓ Numbers match the data</span> / <span style="color:#1a7f37;font-weight:700">Cites E1, C1</span></td><td>Every number, run and card it mentions was in what the tools returned.</td></tr>
+    <tr><td><span style="color:#c62828;font-weight:700">⚠ Check the channel</span></td><td>No channel has exactly the name that was asked for, so the closest one was read. Look at which channel the answer names.</td></tr>
+    <tr><td><span style="color:#c62828;font-weight:700">⚠ Cites evidence it was not given</span></td><td>It referred to a card that does not exist: do not trust that part.</td></tr>
+    <tr><td><span style="color:#a15c00;font-weight:700">No evidence cited</span></td><td>Evidence was gathered but the answer cites none of it: treat its conclusions as unsupported.</td></tr>
+  </table>
+  <div class="simple">A good engineer does not say "I think it's the GPS". They say "the GPS dropped out first, at 459 s, see this plot". The AI is held to the same rule.</div>
+  <h2>3. It remembers the chat</h2>
+  <p>Ask as many questions as you like in one chat. Each new question builds on the earlier ones, so short questions work:</p>
+  <div class="story"><i>"What was the highest roll angle?"</i> → <i>"And the lowest?"</i> → <i>"Why does the second finding matter?"</i> → <i>"Sum up everything we found in this chat."</i></div>
+  <ul>
+    <li>In a very long chat the newest messages are kept word for word, and older ones as short notes.</li>
+    <li><b>New chat</b> starts fresh. Your old chats stay in the list until you delete them. Only you see them.</li>
+  </ul>
+  <table>
+    <tr><th style="width:50%">What it does well</th><th>What it cannot do</th></tr>
+    <tr><td>Numbers from your runs (highest, lowest, when, how long), what failed and when, what changed since the last run, comparing runs, simple explanations.</td>
+      <td>It cannot see data you may not see. It does not prove which part caused a fault. It can be wrong: check the evidence and the plot before you decide anything about safety.</td></tr>
+  </table>
+  <h2>4. Use your own AI key (BYOK)</h2>
+  <p>BYOK means "bring your own key". If you have an account with an AI company, REDline can use that company's model instead of REDline AI. Everything else in this chapter stays the same.</p>
+  <figure><img src="img/95-byok.png"><figcaption>Settings → Your own AI keys (BYOK).</figcaption></figure>
+  <ol class="steps">
+    <li>Click your initials, then <b>Settings</b>, and go to <b>Your own AI keys (BYOK)</b>.</li>
+    <li>Click <b>Add a key</b>, pick the <b>company</b> and paste your <b>key</b>. The link under the box opens the page where that company gives you one.</li>
+    <li>The list of <b>models</b> loads by itself. Type a part of a name to search it. Free models are marked and come first, if the company says which ones are free.</li>
+    <li>Click <b>Save and use</b>. REDline tests the key and the model first, so a wrong one is found now and not in the middle of a question.</li>
+    <li>Open <b>Ask AI</b> and choose <b>REDline AI</b> or your key in the list at the top of the panel. You can switch back at any time.</li>
+  </ol>
+  <table>
+    <tr><th style="width:30%">Company</th><th>What to enter</th></tr>
+    <tr><td>OpenAI, Anthropic Claude, Google Gemini, OpenRouter, Mistral, Groq, DeepSeek, xAI, Together, Fireworks, Cerebras, NVIDIA, Cohere, Hugging Face</td><td>Only the key. REDline knows the address. One OpenRouter key gives you the models of many companies.</td></tr>
+    <tr><td>Azure OpenAI</td><td>The key and the address of your own Azure resource.</td></tr>
+    <tr><td>Custom</td><td>The address of any other service, and its key if it needs one: any service that works like OpenAI's ("OpenAI-compatible").</td></tr>
+  </table>
+  <table>
+    <tr><th style="width:30%">Question</th><th>Answer</th></tr>
+    <tr><td>Who can use my key?</td><td>Only you. It belongs to the person who added it.</td></tr>
+    <tr><td>Where is my key kept?</td><td>Encrypted, only on the PC where REDline runs. It is never shown again (only its last 4 characters) and never kept in a browser. Like everything on a PC, it is only as safe as the PC: use a Windows password and keep Windows up to date.</td></tr>
+    <tr><td>Who may add keys?</td><td>An Org Admin always can. Other people can after an Org Admin turns on <b>Everyone in the organisation may use their own keys</b>. External viewers cannot.</td></tr>
+    <tr><td>Who pays?</td><td>You do. The AI company bills your account with them.</td></tr>
+    <tr><td>Can I try it for free?</td><td>Yes. OpenRouter has free models (their names end in <code>:free</code>). A key without credit answers only with those, and only a limited number of questions a day.</td></tr>
+    <tr><td>Does it work without internet?</td><td>No. On an air-gapped installation own keys are switched off. REDline AI works there.</td></tr>
+  </table>
+  <div class="warn">With your own key, your questions and the run data the AI reads are sent to that company. Do not use it for classified or export-controlled data. REDline AI keeps everything on your own machine.</div>
+</section>
+
+<section class="chapter" id="c34">
+  <h1><span class="num">34</span>Use REDline from Grafana, MATLAB and scripts</h1>
+  <p class="lead">Everything REDline shows can also be reached from the tools your team already uses. They all sign in with a <b>program API key</b>:
+    Program → Settings → API keys &amp; imports (an analyst key can only read).</p>
+  <h2>Grafana dashboards</h2>
+  <div class="fbox">
+    <div><b>What it is</b><span>Grafana reads REDline through its built-in Prometheus data source. No plugin, works on air-gapped Grafana.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>Any run or live feed in the program the key belongs to.</span></div>
+    <div class="k-prob"><b>The problem</b><span>Operations teams already have their wall screens in Grafana and do not want another tool.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Each REDline channel is a Grafana series; live feeds update with Grafana's auto-refresh.</span></div>
+    <div><b>Who uses it</b><span>Ops and range teams with Grafana.</span></div>
+  </div>
+  <ol class="steps">
+    <li>In Grafana: <b>Connections → Data sources → Add → Prometheus</b>.</li>
+    <li>URL: <code>https://&lt;redline-server&gt;/api/prom</code>. Custom HTTP header: <code>Authorization</code> = <code>Bearer rlk_…</code> (your API key). <b>Save &amp; test</b> says OK.</li>
+    <li>In a panel, query a channel by its name with dots and slashes turned into <code>_</code>, and pick the run:
+      <code>EEC1_EngineSpeed{run="T660 yard drive"}</code>. Labels you can filter on: <code>channel</code>, <code>run</code>, <code>run_id</code>, <code>program</code>, <code>unit</code>.</li>
+  </ol>
+  <div class="story">A real Grafana showed a heavy truck's engine speed from REDline: every one of the 1,001 samples in a 10-second window, on the same times as the original log.</div>
+  <h2>MATLAB and GNU Octave</h2>
+  <div class="fbox">
+    <div><b>What it is</b><span>A small toolbox (<code>sdk/matlab</code>): read any channel at full resolution into MATLAB, or push values into a live feed.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>Runs in REDline (read), or your MATLAB model / Simulink results (push).</span></div>
+    <div class="k-prob"><b>The problem</b><span>Analysts export CSVs by hand, lose units and time, and work on stale copies.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>One line gets every sample with its unit and the run's UTC start. Each read is recorded in the audit log.</span></div>
+    <div><b>Who uses it</b><span>Analysts and designers. Works in MATLAB R2016b+ and Octave 7+; no extra toolbox.</span></div>
+  </div>
+  <pre>addpath("sdk/matlab")
+c = redline.connect("https://redline.lab/api", "rlk_...");
+r = redline.runs(c, program_id);
+s = redline.read(c, r(1).id, {"EEC1.EngineSpeed", "CCVS1.WheelBasedVehicleSpeed"});
+plot(s(1).t, s(1).v); ylabel(s(1).unit)                % every sample, full resolution
+redline.push(c, feed_id, struct("thrust_N", 1830.5))   % into a live feed (Live → HTTP push)</pre>
+  <div class="story">In GNU Octave, <code>redline.read</code> returned all 41,156 engine-speed samples of a real truck drive, identical to the original CAN decode.</div>
+  <h2>Python, scripts and other programs</h2>
+  <table>
+    <tr><th>Tool</th><th>How</th></tr>
+    <tr><td>Python</td><td>The SDK in <code>sdk/</code>: upload, read, search, comment, test plans, reports. <code>rl.comment(run_id, "@lead see 12 s", t_s=12)</code>.</td></tr>
+    <tr><td>Any program</td><td>The REST API, documented at <code>/api/docs</code>; one channel's samples as CSV: <code>/runs/&lt;run&gt;/channels/&lt;channel&gt;/samples.csv</code>.</td></tr>
+    <tr><td>Telegraf, LabVIEW, Node-RED, curl</td><td>Push lines to a live feed: <code>/api/live/&lt;feed&gt;/write</code> (InfluxDB line protocol or JSON).</td></tr>
+    <tr><td>Slack, Mattermost, Jira automation</td><td>Webhooks: Program → Settings → API keys &amp; imports → Webhooks (run ready, checks failed, finding created, comment created…).</td></tr>
+  </table>
+</section>
+
+<section class="chapter" id="c35">
+  <h1><span class="num">35</span>Assets and fleet</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>Every physical thing you test many times (airframe, motor serial, vessel), with all its runs over its life.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>The hardware ID inside each log links runs automatically; or you link them by hand.</span></div>
+    <div class="k-prob"><b>The problem</b><span>Slow wear (a motor getting hotter flight after flight) is invisible one test at a time.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Trend any channel across every run of the asset: minimum, average, maximum over time.</span></div>
+    <div><b>Who uses it</b><span>Engineers, maintenance, program leads.</span></div>
+  </div>
+  <figure><img src="img/70-assets.png"></figure>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Name</b> of a new asset (kind and serial next to it).</li>
+    <li><b class="n">2</b><b>Add asset</b>.</li>
+    <li><b class="n">3</b><b>Show trend</b>: pick a channel to see it across every run over time.</li>
+  </ol>
+  <div class="tip">Enter the flight controller's hardware ID as the serial number: every new log from that vehicle links itself (AUTO on import).</div>
+</section>
+
+<section class="chapter" id="c36">
+  <h1><span class="num">36</span>Program tools</h1>
+  <table>
+    <tr><th style="width:24%">Page</th><th>What it is for</th><th>Problem it solves</th></tr>
+    <tr><td><b>Formulas &amp; workbooks</b> (Analysis)</td><td>New channels from existing ones (power = voltage × current); saved channel sets (chapter 23).</td><td>Recomputing the same derived value in Excel after every test.</td></tr>
+    <tr><td><b>ICDs &amp; dictionaries</b> (Data)</td><td>The Interface Control Document: what each 1553 word / 429 label means, so Chapter 10 recordings become engineering units. A value can span several 1553 words. For space programs, the same tab takes the mission's <b>telemetry dictionary</b> (XTCE .xml, an ITOS spreadsheet as a .zip of CSVs, or a CSV with an apid column), so CCSDS space packets (.tlm) become named values with units, calibrations and the packet's own timestamp.</td><td>Raw bus words and raw packets are unreadable without the ICD / dictionary.</td></tr>
+    <tr><td><b>Calibration</b> (Assets &amp; lab)</td><td>Sensors, certificates and due dates; data from an out-of-calibration sensor is flagged.</td><td>Results from an expired sensor reaching a report.</td></tr>
+    <tr><td><b>HIL benches</b> (Assets &amp; lab)</td><td>Book hardware-in-the-loop benches; compare a HIL run with the real flight.</td><td>Bench clashes; HIL never checked against flight.</td></tr>
+    <tr><td><b>Tracker</b> (Plan)</td><td>Milestones, test progress (planned / flown / closed), risks.</td><td>Managers asking "where are we?" every day.</td></tr>
+    <tr><td><b>AI agents</b> (Analysis)</td><td>AI agents that act on new runs automatically (e.g. "review every run with failed checks").</td><td>Routine reviews nobody has time for.</td></tr>
+    <tr><td><b>API keys &amp; imports</b> (Settings)</td><td>API keys, webhooks, database pulls (chapter 15), and GitLab, Jira, Confluence, Mattermost so related issues and chat show next to the data.</td><td>Knowledge spread over many tools.</td></tr>
+  </table>
+  <p class="small" style="font-size:9.5pt;color:#555">In each picture: <b style="color:#e00">1</b> = the tab, <b style="color:#e00">2</b> = where you type a new item, <b style="color:#e00">3</b> = the button that adds it.</p>
+  <div class="grid2">
+    <figure><img src="img/40-analysis.png"><figcaption>Formulas &amp; workbooks</figcaption></figure>
+    <figure><img src="img/41-icds.png"><figcaption>ICDs &amp; dictionaries</figcaption></figure>
+    <figure><img src="img/42-calibration.png"><figcaption>Calibration</figcaption></figure>
+    <figure><img src="img/43-hil.png"><figcaption>HIL benches</figcaption></figure>
+    <figure><img src="img/45-tracker.png"><figcaption>Tracker</figcaption></figure>
+    <figure><img src="img/46-agents.png"><figcaption>AI agents</figcaption></figure>
+  </div>
+  <figure><img src="img/48-connections.png"><figcaption>API keys &amp; imports</figcaption></figure>
+  <h2>Data retention</h2>
+  <p>Everything is kept forever unless an <b>org admin</b> says otherwise in <b>Program → Settings → Data retention</b>. When it is on, older runs are deleted every night, files included. This cannot be undone.
+    Never deleted: runs that closed a test point, have an open finding, belong to a FRACAS report, an active share or a training segment, and runs tagged <b>keep</b>. The audit log always stays.</p>
+</section>
+
+<section class="chapter" id="c37">
+  <h1><span class="num">37</span>Sector apps: Autonomy, Sea &amp; Maritime, Video, Avionics</h1>
+  <p class="lead">Each of these is a tab of the program it belongs to. The program's sector (else yours, in Settings) decides which tabs show.</p>
+  <h2>Autonomy (Program → Analysis → Autonomy)</h2>
+  <p>For teams training self-driving or self-flying software: label stretches of runs (climb, hard braking, target lock), split them into train / validation / test,
+    and export a dataset (Parquet or ROS 2 bag) that remembers which original file every sample came from.</p>
+  <figure><img src="img/72-autonomy.png"></figure>
+  <h2>Sea &amp; Maritime (Program → Assets &amp; lab → Vessels)</h2>
+  <p>Vessels and voyages from NMEA 0183 / 2000, AIS traffic, Signal K, Sea-Bird ocean sensors and Triton sonar (waterfall view).</p>
+  <figure><img src="img/73-maritime.png"></figure>
+  <h2>Video sync and STANAG 4609</h2>
+  <p>Add range or onboard video to a run: it plays in step with the plots, frame by frame. STANAG 4609 video brings its KLV metadata (platform position, sensor angles) in as channels.</p>
+  <figure><img src="img/ext-video-sync.png"><figcaption>Video on the same timeline as the plots.</figcaption></figure>
+  <figure><img src="img/ext-stanag.png"><figcaption>A STANAG 4609 recording with its KLV channels.</figcaption></figure>
+  <h2>Avionics (IRIG 106 Chapter 10)</h2>
+  <p>Chapter 10 recordings from flight test recorders carry MIL-STD-1553 and ARINC 429 bus traffic. REDline decodes every message; with the program's ICD
+    the words become named values in engineering units. It has been checked on Heim, TTC, Smartronix, Wideband Systems and Wyle recordings: the packet counts
+    equal the reference reader's, and the recorder's clock matches the time words inside the bus traffic on every message.</p>
+  <figure><img src="img/ext-ch10.png"><figcaption>A real IRIG 106 Chapter 10 recording with its 1553 / ARINC 429 channels.</figcaption></figure>
+</section>
+
+<!-- ============================== PART H ============================== -->
+<section class="part"><div class="label">Part H</div><h1>Administration and safety</h1>
+  <p>For the Org Admin: people, clearances, the audit trail and the health of the system.</p></section>
+
+<section class="chapter" id="c38">
+  <h1><span class="num">38</span>People, roles and clearance</h1>
+  <div class="fbox">
+    <div><b>What it is</b><span>Who can sign in, their roles, and their security clearance.</span></div>
+    <div class="k-src"><b>Data comes from</b><span>People who create their own account, people an admin adds, or your company directory (LDAP / Active Directory).</span></div>
+    <div class="k-prob"><b>The problem</b><span>The wrong person seeing classified test data is a security incident.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Deny by default: no program membership means nothing; no clearance means marked data does not exist for that person.</span></div>
+    <div><b>Who uses it</b><span>Org Admins.</span></div>
+  </div>
+  <figure><img src="img/80-people.png"></figure>
+  <ol class="legend"><li><b class="n">1</b><b>People</b> on the rail (admins only).</li><li><b class="n">2</b>The switch: may people make their own account?</li><li><b class="n">3</b><b>Add person</b>: make an account for someone.</li><li><b class="n">4</b>Everyone in the organisation, with role and <b>clearance</b>. Change a role here. <i>Analyst (new)</i> is someone who just made their own account.</li></ol>
+  <ol class="steps">
+    <li><b>People can create their own account</b>: on, the first screen shows <b>Create account</b>. Off, only you can add people. It starts on when REDline is used on one PC, and off when other PCs on the network can open it.</li>
+    <li>A person who made their own account is marked <b>new</b> and starts as <b>Analyst</b>: normal access, never an admin. They see only the programs they are added to. Nobody checks that the e-mail address is theirs, so make sure you know who it is.</li>
+    <li><b>Add person</b>: make the account yourself, by e-mail with a role. REDline shows a temporary password once.</li>
+    <li><b>Promote someone</b>: pick another role in their row. <b>Org admin</b> makes them an admin like you: REDline asks first, because an admin sees every program and person and can change anyone's access. Pick a lower role to take it back. You cannot change your own role, so there is always an admin left.</li>
+    <li><b>Remove access</b> when someone leaves. Their work stays.</li>
+    <li>Set their <b>clearance</b> (Restricted, Confidential, Secret, Top Secret).</li>
+    <li>Add them to programs (Program → Settings → Members).</li>
+  </ol>
+</section>
+
+<section class="chapter" id="c39">
+  <h1><span class="num">39</span>Classification marking</h1>
+  <p>Programs and runs can be marked <b>Restricted</b>, <b>Confidential</b>, <b>Secret</b> or <b>Top Secret</b> (chapters 13 and 16).</p>
+  <ul>
+    <li>Data above a person's clearance <b>does not exist for them</b>: not in lists, search, reports, the AI, comments, the bell, Grafana or shares.</li>
+    <li>Every page, report and CSV made from marked data is stamped with the marking at the top and bottom.</li>
+    <li>Text from marked runs is never sent out by webhooks.</li>
+    <li>Only an org admin can lower a marking. Every change and every refused attempt goes into the audit log.</li>
+    <li>The banner at the top shows the highest level this installation is approved for.</li>
+  </ul>
+</section>
+
+<section class="chapter" id="c40">
+  <h1><span class="num">40</span>Audit log</h1>
+  <p>Every sign-in, import, pull, comment, change, export and share is written to an <b>append-only</b> log: who, what, when, from which IP address.
+    Nobody can edit or delete it, not even an admin. Kept at least 180 days (CERT-In); exportable for auditors.</p>
+  <figure><img src="img/81-audit.png"></figure>
+  <ol class="legend"><li><b class="n">1</b><b>Audit log</b> on the rail.</li><li><b class="n">2</b>The log, newest first, with filters and export.</li></ol>
+</section>
+
+<section class="chapter" id="c41">
+  <h1><span class="num">41</span>System health, map and backups</h1>
+  <figure><img src="img/82-system.png"></figure>
+  <ol class="legend"><li><b class="n">1</b><b>System</b> on the rail.</li><li><b class="n">2</b>Health of every service, storage use and versions.</li></ol>
+  <p><b>Speed, last 24 h</b> shows how long REDline took to answer. <i>Typical</i> is what you feel most of the time; <i>Slowest 5 %</i> are the rare slow ones. Lines with <i>waits for the AI</i> are the time an AI needed to think, not REDline.</p>
+  <h2>The map key</h2>
+  <p>Without a key the map is an offline globe. For satellite pictures an Org Admin opens <b>Settings → Map</b> and pastes a Google Maps key (chapter 16).</p>
+  <figure><img src="img/96b-map.png"><figcaption>Settings → Map (Org Admins only).</figcaption></figure>
+  <h2>Backups</h2>
+  <ol class="steps">
+    <li>REDline makes a backup every night by itself: databases, original files and videos. It is on the same disk, so let your IT people point it to another disk (<code>BACKUP_DIR</code>). By hand, on a server: <code>python deploy/backup.py backup /backups/&lt;date&gt;</code> (databases plus original files).</li>
+    <li>Once a month, the <b>restore drill</b>: <code>python deploy/backup.py drill /backups/&lt;date&gt;</code>. It restores into a separate copy and checks every run, file fingerprint and audit entry came back.</li>
+    <li>Keep one copy off-site, or on removable media in a safe.</li>
+  </ol>
+  <h2>Tell the makers of REDline</h2>
+  <figure><img src="img/96-feedback.png"><figcaption>Feedback, in the bar at the top of every page.</figcaption></figure>
+  <ol class="steps">
+    <li>Click <b>Feedback</b> and choose <b>Problem</b>, <b>Idea</b> or <b>Question</b>.</li>
+    <li>Write what you mean. Below it you see everything else that goes with it: the page's name, the version and the kind of window. You can change it.</li>
+    <li><b>Continue on GitHub</b> opens your browser with the text. Send it there with your own free GitHub account.</li>
+  </ol>
+  <div class="tip">Feedback is <b>public</b>: anyone can read it. Do not write names, test data or secrets. REDline never adds them. Without internet the button is <b>Copy text</b> and nothing is sent.</div>
+  <p>At the bottom of the Feedback window you can connect your GitHub account with a code. Feedback is then sent from inside REDline, and your feedback and the answers show there.</p>
+</section>
+
+<!-- ============================== PART I ============================== -->
+<section class="part"><div class="label">Part I</div><h1>Reference</h1><p>Shortcuts, formats, and what to do when something goes wrong.</p></section>
+
+<section class="chapter" id="c42">
+  <h1><span class="num">42</span>Keyboard shortcuts</h1>
+  <table>
+    <tr><th style="width:25%">Key</th><th>What it does</th></tr>
+    <tr><td><kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Search runs, channels, assets</td></tr>
+    <tr><td><kbd>Z</kbd></td><td>Reset zoom (run page)</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Move the time window earlier / later</td></tr>
+    <tr><td><kbd>Space</kbd>, <kbd>,</kbd> <kbd>.</kbd></td><td>Play / pause; step one second back / forward</td></tr>
+    <tr><td><kbd>C</kbd></td><td>Compare with another run</td></tr>
+    <tr><td><kbd>@</kbd> in a comment</td><td>Mention a program member (<kbd>Enter</kbd> picks the first)</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>Post a comment</td></tr>
+    <tr><td><kbd>?</kbd></td><td>Show the shortcut list</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Close a window or menu</td></tr>
+  </table>
+</section>
+
+<section class="chapter" id="c43">
+  <h1><span class="num">43</span>Supported file formats</h1>
+  <table>
+    <tr><th>Format</th><th>Files</th><th>Typical source</th><th>What REDline reads</th></tr>
+    <tr><td>PX4 ULog</td><td>.ulg</td><td>Pixhawk SD card</td><td>Every topic and field, units, parameters, messages, hardware, GPS time</td></tr>
+    <tr><td>ArduPilot DataFlash</td><td>.bin</td><td>ArduPilot SD card</td><td>Every message and field, units, parameters, events</td></tr>
+    <tr><td>MAVLink telemetry</td><td>.tlog</td><td>Ground station</td><td>Every message and field (MAVLink 1 and 2)</td></tr>
+    <tr><td>CAN</td><td>.log, .blf + .dbc</td><td>candump, Vector</td><td>Signals decoded with the DBC (J1939 too)</td></tr>
+    <tr><td>ASAM MDF4</td><td>.mf4 (+ .dbc)</td><td>CANedge, Vector CANape / CANoe, ETAS INCA, dSPACE</td><td>Value channels with conversions; raw CAN / CAN FD frames decoded with the DBC; files cut off by power loss read up to the cut</td></tr>
+    <tr><td>IRIG 106 Chapter 10</td><td>.ch10, .c10</td><td>Flight test recorders</td><td>TMATS, IRIG time, MIL-STD-1553, ARINC 429, decoded with the program's ICDs</td></tr>
+    <tr><td>CSV / TSV</td><td>.csv</td><td>Any logger</td><td>One channel per column; units from <code>alt [m]</code>; Mapping Wizard for anything else</td></tr>
+    <tr><td>NI TDMS</td><td>.tdms</td><td>LabVIEW, NI DAQ</td><td>Groups and channels with properties</td></tr>
+    <tr><td>HDF5</td><td>.h5, .hdf5</td><td>Lab scripts, Dewesoft / HBM exports</td><td>Datasets with their time base (attributes, a time vector, or a table's time field); GPS time to UTC</td></tr>
+    <tr><td>Parquet</td><td>.parquet</td><td>pandas, Spark, data lakes</td><td>Every column; timestamp / date / text-date time columns</td></tr>
+    <tr><td>MATLAB</td><td>.mat (incl. v7.3)</td><td>MATLAB, Mission Planner export</td><td>Numeric arrays with a time vector</td></tr>
+    <tr><td>ROS bags</td><td>.bag, .mcap, .db3</td><td>ROS 1 / ROS 2 robots</td><td>Every numeric field of every topic, sensor timestamps, roll / pitch / yaw, GPS on the map, lidar points in 3D</td></tr>
+    <tr><td>NMEA 0183 / AIS</td><td>.nmea, .txt, .log</td><td>GPS, marine instruments</td><td>Position, speed, heading, depth, wind; AIS targets</td></tr>
+    <tr><td>NMEA 2000</td><td>.n2k, canboat JSON</td><td>Marine networks</td><td>Decoded PGNs</td></tr>
+    <tr><td>GoPro</td><td>.mp4</td><td>GoPro cameras</td><td>Video plus GPS / accelerometer / gyro</td></tr>
+    <tr><td>STANAG 4609</td><td>.ts, .mpg, .m2ts</td><td>ISR video payloads</td><td>KLV metadata as channels; video playable</td></tr>
+    <tr><td>RASP motor file</td><td>.eng</td><td>Motor certification data</td><td>Thrust curve and motor data</td></tr>
+    <tr><td>Sea-Bird CTD, Triton sonar</td><td>.cnv, .xtf</td><td>Ocean instruments</td><td>Conductivity / temperature / depth; sonar waterfall</td></tr>
+    <tr><td>Orbits</td><td>.oem, .tle</td><td>Space operations</td><td>Position and velocity over time</td></tr>
+    <tr><td>Kongsberg multibeam</td><td>.kmall</td><td>Survey sonar</td><td>Position, attitude, sound speed; the seabed in 3D</td></tr>
+    <tr><td>Requirements</td><td>.xlsx, .csv, .reqif</td><td>Excel, DOORS, Polarion</td><td>ID, title and text into the verification matrix</td></tr>
+  </table>
+  <p>Live (chapters 29–31): MAVLink UDP, NMEA UDP, Signal K, ADS-B, AIS, MQTT, OPC UA, ROS (rosbridge), HTTP push.
+    Pulled (chapter 15): InfluxDB 2, PostgreSQL / TimescaleDB, web addresses, PX4 Flight Review.</p>
+</section>
+
+<section class="chapter" id="c44">
+  <h1><span class="num">44</span>Problems and fixes (FAQ)</h1>
+  <table>
+    <tr><th style="width:36%">What you see</th><th>What to do</th></tr>
+    <tr><td>Windows says <i>Unknown publisher</i> or <i>Windows protected your PC</i>.</td><td>Normal for now. Check that the file came from github.com/vamsz/redline-app, then <b>More info → Run anyway</b>.</td></tr>
+    <tr><td>The setup says virtualization is off.</td><td>It is a switch in your PC's start-up menu (BIOS/UEFI), often called Intel VT-x, AMD-V or SVM. Turn it on, or ask your IT department, and run the setup again.</td></tr>
+    <tr><td>REDline does not open, or says <i>REDline does not answer</i>.</td><td>Right after Windows starts it can take a few minutes. Then click <b>Try again</b>. Still nothing: right-click the icon beside the clock, choose <b>Stop REDline</b>, then <b>Start REDline</b>.</td></tr>
+    <tr><td>I closed REDline but the PC is still busy.</td><td>Closing the window does not stop it. Right-click the icon beside the clock and choose <b>Stop REDline</b>. In Task Manager its memory is under <i>VmmemWSL</i>.</td></tr>
+    <tr><td>The update was undone.</td><td>The new version did not start on this PC, so REDline went back. Nothing is lost. Please send us a <b>Feedback</b>.</td></tr>
+    <tr><td>There is no <b>Create account</b> button.</td><td>An admin must sign in once first, and the switch on the <b>People</b> page must be on. After a change it can take a few minutes to show.</td></tr>
+    <tr><td>I made an account but see no data.</td><td>You are an Analyst and in no program yet. Ask a Program Lead or an admin to add you.</td></tr>
+    <tr><td>I forgot my password.</td><td>An admin gives you a new one on the <b>People</b> page (<b>New password</b>).</td></tr>
+    <tr><td>Another PC cannot open REDline.</td><td>The main PC must be on and awake, open to the team (People), and its Windows Firewall must allow <b>REDline engine</b>. The REDline window says which of these it is: choose <b>Test connection</b>.</td></tr>
+    <tr><td>A team code does not work.</td><td>Copy all of it, from <code>REDLINE-</code> to the end. A code ends after its time, after its number of people, or when an admin stops it. Ask for a new one.</td></tr>
+    <tr><td>@mention does not find a colleague.</td><td>You are in two different copies of REDline. One of you has to join the other's team (chapter 8).</td></tr>
+    <tr><td>I can't see a program my colleague sees.</td><td>You are not a member, or it is marked above your clearance. Ask the program lead or your admin.</td></tr>
+    <tr><td>The import says <i>already imported</i>.</td><td>The same file is already in this program. Search for it with <kbd>/</kbd>.</td></tr>
+    <tr><td>The import failed.</td><td>Hover the red result to read why. A CSV with unusual columns opens the Mapping Wizard; a CAN log (and an MF4 holding raw CAN frames) needs its .dbc dropped with it.</td></tr>
+    <tr><td>A database pull failed.</td><td>Program → Settings → API keys &amp; imports → the Imports table shows the database's own error (wrong password, no such table). Only SELECT queries run.</td></tr>
+    <tr><td>The plot looks empty.</td><td>Press <kbd>Z</kbd>; check the channel has samples (Channels list shows the count).</td></tr>
+    <tr><td>Nothing appears under "Live now" in the program.</td><td>Check the application sends to the server's address and port (14550 MAVLink, 10110 NMEA) and a firewall allows UDP.</td></tr>
+    <tr><td>An MQTT / OPC UA / ROS feed shows no data.</td><td>Open the feed: its events say why (refused password, address unreachable). REDline keeps retrying every 5 seconds.</td></tr>
+    <tr><td>My colleague did not get my @mention.</td><td>They must be a member of the program (not an external viewer) and cleared for the run's marking. The @-list shows exactly who can be mentioned.</td></tr>
+    <tr><td>A workbook link opens without the plots.</td><td>The workbook belongs to another program, was deleted, or its channels are not in this run (REDline says how many are missing).</td></tr>
+    <tr><td>Ask AI says REDline AI is being prepared, or is offline.</td><td>After the installation it is downloaded in the background: leave the PC on and connected. Until then use your own AI key (chapter 33). Plots, checks and everything else work without it.</td></tr>
+    <tr><td>My own AI key is refused.</td><td>Copy the whole key again from the company's website, with no spaces, and check you picked the right provider. A deleted or expired key must be replaced with a new one.</td></tr>
+    <tr><td>The AI company says my quota is used up, or there are too many requests.</td><td>Add credit or raise the limit in your account with that company, or wait a few minutes. Until then choose <b>REDline AI</b> at the top of the Ask AI panel.</td></tr>
+    <tr><td>The AI company says the model is not found.</td><td>Your account cannot use that model, or its name changed. In Settings → Your own AI keys, choose one from the list.</td></tr>
+    <tr><td><i>This key has no credit: only free models will answer.</i></td><td>Pick a model marked free, or add credit in your account with that company.</td></tr>
+    <tr><td><i>This model cannot chat.</i></td><td>It is made for something else (pictures, search). Pick one from the list.</td></tr>
+    <tr><td>I cannot add my own AI key.</td><td>An Org Admin must turn on <b>Everyone in the organisation may use their own keys</b>. On an air-gapped installation own keys are switched off.</td></tr>
+    <tr><td>An AI answer shows "No evidence cited".</td><td>Ask again: "which evidence card shows that?". Do not put an uncited claim in a report.</td></tr>
+    <tr><td>Grafana says the data source failed.</td><td>Check the URL ends in <code>/api/prom</code> and the header is <code>Authorization: Bearer rlk_…</code> with a key of that program.</td></tr>
+    <tr><td>The Upload button is missing.</td><td>Your role is Analyst or External Viewer. Ask the program lead for Test Engineer.</td></tr>
+    <tr><td>I shared data by mistake.</td><td>Program → Settings → Shares → <b>Revoke</b>. Access stops immediately; the audit log shows whether it was opened.</td></tr>
+  </table>
+  <p style="margin-top:20mm;color:#888;text-align:center">End of manual. Everything in it was produced from the running application on real test data.</p>
+</section>
+
+</body>
+</html>
