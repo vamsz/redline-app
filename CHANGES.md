@@ -1,5 +1,11 @@
 # What changed in REDline
 
+## 31 December 2026: a clearer manual
+
+- The [user manual](https://vamsz.github.io/redline-app/) has new pictures and steps for signing in, choosing your name, joining a team from the list, invitations and the free 3 months.
+- The logo and the name on the first pages belong together now: same height, same weight, no wide gap.
+- When a PC runs out of memory during an install or update, the setup says so, and what to close.
+
 ## 31 December 2026: joining a team is easy
 
 - **Nobody stays "admin".** After the first sign-in REDline asks for your own name and user name. Copies that are in use ask once too.

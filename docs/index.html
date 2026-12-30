@@ -104,7 +104,7 @@
     <b>How to read this manual:</b> every feature chapter starts with the same five lines:
     <i>What it is · Where the data comes from · The real problem · How REDline solves it · Who uses it</i>,
     then a real example, then the screens step by step.<br>
-    Edition: December 2026 (2nd edition) · For: anyone who will use REDline, no prior knowledge needed.
+    Edition: 31 December 2026 (3rd edition) · For: anyone who will use REDline, no prior knowledge needed.
   </div>
 </section>
 
@@ -120,7 +120,7 @@
     <div><a href="#c6">6. Words you need to know</a></div>
     <div><a href="#c7">7. What happens inside</a></div>
     <div class="p">Part B: Getting started</div>
-    <div><a href="#c8">8. Install, open and update REDline</a></div>
+    <div><a href="#c8">8. Install, licence, team and updates</a></div>
     <div><a href="#c9">9. Sign in</a></div>
     <div><a href="#c10">10. Choose your sector</a></div>
     <div><a href="#c11">11. Tour of the screen, and feedback</a></div>
@@ -358,7 +358,7 @@
   <p>Install, sign in, and learn your way around the screen in ten minutes.</p></section>
 
 <section class="chapter" id="c8">
-  <h1><span class="num">8</span>Install, open and update REDline</h1>
+  <h1><span class="num">8</span>Install, licence, team and updates</h1>
   <p>On a Windows PC, REDline is a normal desktop program: install it once, then open it from its icon. For a whole team, your IT people can put it on a server instead.</p>
   <h2>What the computer needs</h2>
   <table>
@@ -374,14 +374,23 @@
     <li>If a part of Windows called <b>WSL</b> is not switched on yet, the setup asks to switch it on. Press <b>OK</b>. This one step needs an administrator and the internet, and Windows may have to restart once. The setup then opens again by itself.</li>
     <li>Read the licence terms, tick the box to accept them, and click <b>Next</b>.</li>
     <li>Choose <b>Only me</b> or <b>Also other people in my network</b> and wait a few minutes.</li>
-    <li>The last page shows the name and password of the first admin. <b>Write them down: they are shown only once.</b> REDline asks for a new password when you sign in the first time.</li>
+    <li>The last page shows the name and password of the first admin. <b>Write them down: they are shown only once.</b> Every PC gets its own password. REDline asks for a new one, and for your own name, when you sign in the first time (chapter 9).</li>
     <li>Open <b>REDline</b> from its icon on the desktop. If REDline is not running yet, the window says <i>Starting REDline…</i> and opens by itself when it is ready.</li>
   </ol>
+  <h3 id="licence">Free for 3 months, then a licence</h3>
+  <p>REDline is free for 3 months on each PC, counted from the day it is installed there. You need no licence file for that. Removing REDline and installing it again does not start new months.</p>
+  <figure><img src="img/09-licence-note.png"><figcaption>In the last 14 days a bar at the top (1) says how many days are left. Everything still works.</figcaption></figure>
+  <figure style="width:58%"><img src="img/09b-licence-ended.png"><figcaption>When the 3 months are over.</figcaption></figure>
+  <ol class="legend"><li><b class="n">1</b>Whom to write to for a licence.</li>
+    <li><b class="n">2</b><b>I have a licence file</b>: an Org Admin chooses the file <code>redline.lic</code> you got from us. REDline opens again at once.</li>
+    <li><b class="n">3</b><b>Save</b>: puts a program with its files on your disk. Admins and Program Leads can do this, also without a licence. Your data is never deleted.</li></ol>
+  <p>A recording or an upload that is running when the time ends is finished first. In a team, the main PC's licence counts for everybody.</p>
   <h3 id="team">Work as a team</h3>
   <p>A team works in <b>one</b> REDline: the one on its <b>main PC</b>. The others open it from their own PCs, so chat, @mentions, shared runs and findings work for everybody. <b>All of the team's data is kept on the main PC.</b> Everybody has their own name there; change yours under <b>Settings → Your name</b>. Two people who each use their own copy cannot see each other.</p>
   <ol class="steps">
     <li><b>Main PC:</b> take one that stays on and awake. Sign in as admin, open <b>People</b> and choose <b>Open REDline to my team</b> (or install with <b>Also other people in my network</b>). REDline restarts; all data stays. If Windows Firewall asks about <b>REDline engine</b>, choose <b>Allow</b> (an administrator has to agree).</li>
-    <li><b>Join from the same network:</b> install REDline on your PC and choose <b>Join a team</b>. Pick the main PC from <b>Teams in this network</b>, and check that the number beside it is the one your admin sees on their People page. Then choose <b>Create account</b>. You come in as <b>Analyst</b>.</li>
+    <li><b>Join from the same network:</b> install REDline on your PC and choose <b>Join a team</b>. Pick the main PC from <b>Teams in this network</b>, and check that the number beside it is the one your admin sees on their People page. Then choose <b>Create account</b>. You come in as <b>Analyst</b>.
+      <figure style="width:58%"><img src="img/02d-join-team.png"><figcaption><b>Join a team</b>: the team PCs REDline found (1), or the code of your admin (2).</figcaption></figure></li>
     <li><b>Not in the list?</b> Some office and guest networks keep PCs apart. The admin makes a code instead (People → <b>Make a code</b>, shown only once), and you paste it under <b>Join a team</b>.</li>
     <li><b>Into a program:</b> the bell tells the admin who is new. An admin or the program's lead invites them under Program → <b>Settings → Members</b>. The invitation waits on their home page: <b>Accept</b> opens the program and its files.</li>
     <li><b>Back to your own REDline:</b> right-click the REDline icon beside the clock → <b>Use my own REDline</b>.</li>
@@ -444,20 +453,28 @@
 
 <section class="chapter" id="c9">
   <h1><span class="num">9</span>Sign in</h1>
-  <figure><img src="img/01-signin.png"><figcaption>The first page you see.</figcaption></figure>
+  <figure style="width:62%"><img src="img/01-signin.png"><figcaption>The first page you see.</figcaption></figure>
   <ol class="legend"><li><b class="n">1</b><b>Sign in</b>: for people who already have an account.</li>
     <li><b class="n">2</b><b>Create account</b>: make your own user name and password. Not there? Your admin has switched it off: ask for a team code.</li>
-    <li><b class="n">3</b><b>Join a team</b>: paste the code your admin sent you (chapter 8).</li>
+    <li><b class="n">3</b><b>Join a team</b>: work in the REDline of a team in your network, or with a code from its admin (chapter 8).</li>
     <li><b class="n">4</b><b>Give feedback</b>: tell us about a problem or an idea, also before you sign in.</li></ol>
-  <figure><img src="img/02-keycloak.png"><figcaption>The sign-in page.</figcaption></figure>
+  <figure style="width:62%"><img src="img/02-keycloak.png"><figcaption>The sign-in page.</figcaption></figure>
   <ol class="legend"><li><b class="n">1</b><b>Username</b>: the one you chose, or the one your admin gave you.</li>
     <li><b class="n">2</b><b>Password</b>: your own password.</li>
     <li><b class="n">3</b><b>Sign In</b>. If your organisation uses MFA (a second check), you are also asked for a code from your phone.</li>
-    <li><b class="n">4</b><b>All ways to start</b>: back to the first page, for example to join a team.</li></ol>
+    <li><b class="n">4</b><b>Back to home page</b>: the first page again, for example to join a team.</li></ol>
   <h2>Make your own account</h2>
-  <figure><img src="img/02b-create-account.png"><figcaption>Create account: user name, password, e-mail and name. <b>Back to home page</b> (1) goes back to the first page.</figcaption></figure>
+  <figure style="width:62%"><img src="img/02b-create-account.png"><figcaption>Create account: user name, password, e-mail and name. <b>Back to home page</b> (1) goes back to the first page.</figcaption></figure>
   <p>After <b>Create account</b> you are signed in at once with <b>normal access</b> (role: Analyst). You see no program until an admin or a Program Lead invites you: the invitation shows on your home page and in the bell. Press <b>Accept</b>. If somebody in the team has your name already, REDline asks you for another one.</p>
   <p>On a new installation on your own PC you have two ways to begin, and both make you its admin: <b>Create account</b>, or <b>Sign in</b> with the user name and password from the installer's last page. REDline then asks for your own name and user name, so nobody stays "admin".</p>
+  <h2>Tell REDline who you are</h2>
+  <p>Signed in as <code>admin</code> with the password from the setup? REDline asks once for your own name, so that nobody stays "admin".</p>
+  <figure style="width:58%"><img src="img/02c-who-are-you.png"><figcaption>Your name (1) is what a team sees. The user name (2) is what you sign in with from now on. Press <b>Continue</b> (3).</figcaption></figure>
+  <h2>Somebody has your name already</h2>
+  <p>A name exists only once in a team. The one who comes later is asked for another; the first one notices nothing.</p>
+  <figure style="width:58%"><img src="img/02e-other-name.png"><figcaption>Add your surname or department (1), then <b>Join the team</b> (2).</figcaption></figure>
+  <h2>Change your name later</h2>
+  <figure><img src="img/07b-your-name.png"><figcaption><b>Settings → Your name</b>. It changes on your messages, tags, sign-offs and reports. You still sign in with the same user name.</figcaption></figure>
   <div class="tip">Each person must have their own account. Every action is recorded in the audit log under your name, so never share a login.</div>
 </section>
 
@@ -482,7 +499,7 @@
     <li><b class="n">5</b><b>?</b>: keyboard shortcuts.</li>
     <li><b class="n">6</b><b>Your initials</b>: profile, <b>Settings</b> (your sector: Defence, Maritime or Space; light / dark theme; your own AI keys, chapter 33; the map key, for admins), sign out. The rail and Connect apps show only your sector's apps.</li>
   </ol>
-  <p>Next to Ask AI is the <b>bell</b>: it shows a red number when a colleague mentions you (chapter 22). The number can take up to half a minute to appear.</p>
+  <p>Next to Ask AI is the <b>bell</b>: it shows a red number when a colleague mentions you, invites you to a program or, for admins, joins the organisation (chapter 22). The number can take up to half a minute to appear.</p>
   <h2>The icons on the rail</h2>
   <figure style="width:62%"><img src="img/05-rail.png"></figure>
   <ol class="legend">
@@ -534,7 +551,7 @@
     <li><b class="n">2</b><b>Which files work?</b>: the list of file types for your sector.</li>
     <li><b class="n">3</b><b>Connect an app</b>: see data live during a test, straight from the app you already use (chapter 29).</li>
   </ol>
-  <p>An Analyst who is in no program yet sees <i>No test data to show yet</i>: ask a Program Lead to add you.</p>
+  <p>An Analyst who is in no program yet sees <i>No test data to show yet</i>. An admin or a Program Lead has to invite you; the invitation shows up on this page (chapter 13).</p>
 </section>
 
 <!-- ============================== PART C ============================== -->
@@ -547,7 +564,7 @@
     <div><b>What it is</b><span>A project folder that also decides who gets in. Runs, plans, requirements and findings all live inside a program.</span></div>
     <div class="k-src"><b>Data comes from</b><span>Created by a Program Lead; filled by imports, live feeds and pulls.</span></div>
     <div class="k-prob"><b>The problem</b><span>Different projects (and different customers) must not see each other's data.</span></div>
-    <div class="k-sol"><b>How it solves it</b><span>Only members can open a program; each member has a role in it.</span></div>
+    <div class="k-sol"><b>How it solves it</b><span>Only members can open a program; each member has a role in it. People become members by invitation.</span></div>
     <div><b>Who uses it</b><span>Program Leads create; everyone works inside.</span></div>
   </div>
   <figure><img src="img/10-programs.png"><figcaption>Your programs, on Home. Click one to open it.</figcaption></figure>
@@ -566,7 +583,16 @@
     <li><b class="n">9</b><b>Upload</b>: opens Data → Upload to add recordings to this program.</li>
     <li><b class="n">10</b><b>A run</b>: name, file name, status (READY when done), duration, samples, size, time. Click to open.</li>
   </ol>
-  <figure><img src="img/49-members.png"><figcaption>Settings → Members: who is in this program and with which role.</figcaption></figure>
+  <figure><img src="img/49-members.png"><figcaption>Settings → Members: who is in this program, with which role, and who is invited.</figcaption></figure>
+  <h2>Invite people to a program</h2>
+  <p>An Org Admin or a lead of the program can do this. The person must be in your organisation already (chapters 8 and 38).</p>
+  <ol class="legend">
+    <li><b class="n">1</b><b>Person</b>: everybody of your organisation who is not in the program. Somebody without the clearance for it cannot be chosen.</li>
+    <li><b class="n">2</b><b>Role</b> in this program.</li>
+    <li><b class="n">3</b><b>Invite</b>. Until they accept, they see the program's name and nothing else.</li>
+    <li><b class="n">4</b><b>Withdraw</b>: takes an open invitation back.</li>
+  </ol>
+  <figure><img src="img/49b-invitation.png"><figcaption>What the invited person sees on their home page, and in the bell. <b>Accept</b> (1) opens the program and its files; <b>Decline</b> (2) does not. Your bell tells you the answer.</figcaption></figure>
 </section>
 
 <section class="chapter" id="c14">
@@ -865,7 +891,7 @@
   </ol>
   <div class="grid2">
     <figure><img src="img/90b-mention.png"><figcaption>Typing @ lists the program's members. <kbd>Enter</kbd> or a click picks one.</figcaption></figure>
-    <figure><img src="img/91-bell.png"><figcaption>The person mentioned: the bell (1) shows a count; each mention (2) says who, where and what; <b>Mark all read</b> (3).</figcaption></figure>
+    <figure><img src="img/91-bell.png"><figcaption>The bell (1) shows a count; each line (2) says who, where and what; <b>Mark all read</b> (3). Invitations and their answers come here too.</figcaption></figure>
   </div>
   <h2>Step by step</h2>
   <ol class="steps">
@@ -1514,31 +1540,32 @@ redline.push(c, feed_id, struct("thrust_N", 1830.5))   % into a live feed (Live 
   <ol class="legend"><li><b class="n">1</b><b>People</b> on the rail (admins only).</li><li><b class="n">2</b>The switch: may people make their own account?</li><li><b class="n">3</b><b>Add person</b>: make an account for someone.</li><li><b class="n">4</b>Everyone in the organisation, with role and <b>clearance</b>. Change a role here. <i>Analyst (new)</i> is someone who just made their own account.</li></ol>
   <ol class="steps">
     <li><b>People can create their own account</b>: on, the first screen shows <b>Create account</b>. Off, only you can add people. It is on for a PC, also when it is open to a team; on a Linux server it starts off.</li>
-    <li>A person who made their own account is marked <b>new</b> and starts as <b>Analyst</b>: normal access, never an admin. They see only the programs they are added to. Nobody checks that the e-mail address is theirs, so make sure you know who it is.</li>
+    <li>A person who made their own account is marked <b>new</b> and starts as <b>Analyst</b>: normal access, never an admin. They see no program until somebody invites them. Your bell tells you who is new (picture below). Nobody checks that the e-mail address is theirs, so make sure you know who it is: remove who you do not know.</li>
     <li><b>Add person</b>: make the account yourself, by e-mail with a role. REDline shows a temporary password once.</li>
     <li><b>Promote someone</b>: pick another role in their row. <b>Org admin</b> makes them an admin like you: REDline asks first, because an admin sees every program and person and can change anyone's access. Pick a lower role to take it back. You cannot change your own role, so there is always an admin left.</li>
     <li><b>Remove access</b> when someone leaves. Their work stays.</li>
     <li>Set their <b>clearance</b> (Restricted, Confidential, Secret, Top Secret).</li>
-    <li>Add them to programs (Program → Settings → Members).</li>
+    <li>Invite them to programs (Program → Settings → Members, chapter 13).</li>
   </ol>
+  <figure style="width:58%"><img src="img/80b-joined.png"><figcaption>The admin's bell: two new people (2).</figcaption></figure>
   <h2 id="organisation">Who is the admin, and how an organisation sets REDline up</h2>
-  <p><b>Whoever installs REDline is the admin of that copy, and of no other.</b> The setup makes one account named <code>admin</code> with a random password, different on every PC. It shows the password once, on its last page, and REDline asks for a new one at the first sign-in. Every installed copy has its own people and its own data. We, the makers, have no account in it.</p>
+  <p><b>Whoever installs REDline is the admin of that copy, and of no other.</b> The setup makes one account named <code>admin</code> with a random password, different on every PC. It shows the password once, on its last page, and REDline asks for a new one, and for your own name, at the first sign-in. Every installed copy has its own people and its own data. We, the makers, have no account in it.</p>
   <table>
     <tr><th>Who</th><th>What they are</th></tr>
     <tr><td>The person who installs REDline</td><td><b>Org Admin</b> of that copy</td></tr>
-    <tr><td>Someone who joins with a team code</td><td><b>Analyst</b> in the team's REDline. They stay admin of their own copy on their own PC.</td></tr>
+    <tr><td>Someone who joins your team, from the list or with a code</td><td><b>Analyst</b> in the team's REDline. They stay admin of their own copy on their own PC.</td></tr>
     <tr><td>Someone who chooses <b>Create account</b></td><td><b>Analyst</b>, and sees no data until invited to a program. Only the first account on one's own PC is its admin</td></tr>
     <tr><td>Someone an admin adds or changes on <b>People</b></td><td>The role the admin picks</td></tr>
   </table>
   <h3>For an organisation, in this order</h3>
   <ol class="steps">
     <li><b>Choose the main PC and the admin.</b> The main PC keeps everybody's data, so take one that stays on. The person who will look after REDline (often IT, or the head of the test team) installs it there, because the installer becomes the admin.</li>
-    <li><b>Sign in</b> as <code>admin</code>, choose your own password and keep it in your organisation's password safe.</li>
+    <li><b>Sign in</b> as <code>admin</code>, choose your own password, name and user name, and keep them in your organisation's password safe. Or press <b>Create account</b>: on a REDline nobody has used yet, that account is the admin.</li>
     <li><b>Open it to the others:</b> People → <b>Open REDline to my team</b> (chapter 8). If you chose <b>Also other people in my network</b> in the setup, this is done already.</li>
-    <li><b>Let people in:</b> People → <b>Make a code</b>, and send it to them. They install REDline, choose <b>Join a team</b> and paste it. Everybody comes in as Analyst.</li>
+    <li><b>Let people in:</b> in the same network they install REDline, choose <b>Join a team</b>, pick your PC and make an account. Or send them a code (People → <b>Make a code</b>). Everybody comes in as Analyst. You want codes only? Switch <b>People can create their own account</b> off.</li>
     <li><b>Give each person the role they need</b> on the People page: Program Lead for those who run a test campaign, Test Engineer for those who bring in data. Few people need to be Org Admin.</li>
     <li><b>Make a second Org Admin</b>, someone you trust, for when you are ill or on holiday.</li>
-    <li><b>Make the programs and add their members</b> (Program → Settings → Members). Nobody but an Org Admin sees a program they are not in.</li>
+    <li><b>Make the programs and invite their members</b> (Program → Settings → Members). Nobody but an Org Admin sees a program they are not in.</li>
   </ol>
   <h3>Later</h3>
   <ul>
@@ -1654,9 +1681,13 @@ redline.push(c, feed_id, struct("thrust_N", 1830.5))   % into a live feed (Live 
     <tr><td>I closed REDline but the PC is still busy.</td><td>Closing the window does not stop it. Right-click the icon beside the clock and choose <b>Stop REDline</b>. In Task Manager its memory is under <i>VmmemWSL</i>.</td></tr>
     <tr><td>The update was undone.</td><td>The new version did not start on this PC, so REDline went back. Nothing is lost. Please send us a <b>Feedback</b>.</td></tr>
     <tr><td>There is no <b>Create account</b> button.</td><td>The switch on the <b>People</b> page is off, or REDline was set up for a network and its admin has not signed in yet. After a change it can take a few minutes to show.</td></tr>
-    <tr><td>I made an account but see no data.</td><td>You are an Analyst and in no program yet. Ask a Program Lead or an admin to add you.</td></tr>
+    <tr><td>I made an account but see no data.</td><td>You are an Analyst and in no program yet. Ask a Program Lead or an admin to invite you, then press <b>Accept</b> on your home page.</td></tr>
     <tr><td>I forgot my password.</td><td>An admin gives you a new one on the <b>People</b> page (<b>New password</b>). You are the only admin: on the PC REDline is installed on, right-click its icon beside the clock and choose <b>Forgot the admin password…</b></td></tr>
     <tr><td>Another PC cannot open REDline.</td><td>The main PC must be on and awake, open to the team (People), and its Windows Firewall must allow <b>REDline engine</b>. The REDline window says which of these it is: choose <b>Test connection</b>.</td></tr>
+    <tr><td>I do not see the team in the list under <b>Join a team</b>.</td><td>The main PC must be on, open to the team, up to date and in the same network. Guest and some office networks keep PCs apart: ask the admin for a code.</td></tr>
+    <tr><td><i>Someone in your team is called … already.</i></td><td>Add your surname or department to your name.</td></tr>
+    <tr><td><i>Your free 3 months have ended.</i></td><td>Write to us for a licence file (chapter 8). Until then you can still save your programs as files.</td></tr>
+    <tr><td>The setup says that the PC ran out of memory.</td><td>Close other programs (browsers, Docker Desktop, another REDline), then run the setup again.</td></tr>
     <tr><td>A team code does not work.</td><td>Copy all of it, from <code>REDLINE-</code> to the end. A code ends after its time, after its number of people, or when an admin stops it. Ask for a new one.</td></tr>
     <tr><td>@mention does not find a colleague.</td><td>You are in two different copies of REDline. One of you has to join the other's team (chapter 8).</td></tr>
     <tr><td>I can't see a program my colleague sees.</td><td>You are not a member, or it is marked above your clearance. Ask the program lead or your admin.</td></tr>
