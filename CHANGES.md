@@ -1,5 +1,16 @@
 # What changed in REDline
 
+## 31 December 2026: free for 3 months, then a licence
+
+- REDline is now free for 3 months on each PC. If you already use it, your 3 months begin on the day you install this update.
+- In the last 14 days REDline shows how many days are left. After that it asks for a licence. Write to vamsipreetham1802@gmail.com or WhatsApp +918688471588.
+- Your data is never locked away: when the time is over you can still save every program as a file, and a recording that is running is finished first.
+- A small note with the first day stays on the PC when REDline is removed. Nothing about you or your PC is sent to us. See the licence, point 2.
+- REDline now looks for a new version every hour, not once a day. Before, a copy that stayed open could miss an update until the next day.
+- REDline installs on Windows PCs with the strict FIPS security setting.
+- A full disk during an update can no longer damage the file with your keys.
+- A request with an impossible number gets a clear answer, not "internal server error".
+
 ## 30 December 2026, evening: nothing you typed is lost
 
 - When your sign-in ends while you are typing, the page and your text stay. Sign in again in the small window and carry on. Someone else cannot save your text under their name.

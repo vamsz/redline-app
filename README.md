@@ -8,7 +8,7 @@ REDline keeps the data of your hardware tests in one place on your own Windows P
 
 **[Download REDline-Setup.exe](https://github.com/vamsz/redline-app/releases/latest/download/REDline-Setup.exe)** (about 1.4 GB)
 
-REDline is made by Hexagon Systems. It is **closed, proprietary software: not open source, not MIT.** You may use it **without payment for now**, while we try it out with its first users; no licence file is needed. That can change, and an update will say so beforehand. See the [licence](LICENSE.md).
+REDline is made by Hexagon Systems. It is **closed, proprietary software: not open source, not MIT.** It is **free for 3 months on each PC**. After that you need a paid licence: write to vamsipreetham1802@gmail.com or WhatsApp +918688471588. Your data stays yours, and you can save it at any time. See the [licence](LICENSE.md).
 
 **[User manual](https://vamsz.github.io/redline-app/)**: every feature with pictures, and [how a team works together](https://vamsz.github.io/redline-app/#team).
 
@@ -53,7 +53,7 @@ More in the manual: [Who is the admin, and how an organisation sets REDline up](
 
 ## Updates
 
-REDline looks here for a new version when it starts and once a day, and offers it: **Restart now**, **Tonight** or **Later**. It downloads only what changed, saves your data first, and goes back to the old version by itself if the new one does not start. Every update is signed; anything else is refused. [What changed](CHANGES.md).
+REDline looks here for a new version when it starts and every hour, and offers it: **Restart now**, **Tonight** or **Later**. It downloads only what changed, saves your data first, and goes back to the old version by itself if the new one does not start. Every update is signed; anything else is refused. [What changed](CHANGES.md).
 
 ## Tell us what you think
 

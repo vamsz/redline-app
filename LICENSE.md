@@ -7,7 +7,7 @@ Copyright © 2026 Hexagon Systems. All rights reserved.
 **REDline is closed, proprietary software. It is not open source and is not under the MIT, Apache, GPL or any other open licence.** Being able to download it gives you no right to its source code, and no right beyond those written here. By installing or using REDline you accept these terms. If you do not accept them, do not install it.
 
 1. **What you may do.** You may install and use REDline for your own work and inside your own organisation. This permission is personal to you, cannot be passed on, and can be ended.
-2. **No charge for now.** REDline is offered without payment during its evaluation period. This is not a promise that it stays free. Hexagon Systems may start to charge or end the offer for later use; an update announces it beforehand, and your data stays yours and readable.
+2. **Free for 3 months, then paid.** You may use REDline without payment for 3 months on each PC, counted from the day it is installed there, or from the first update that has this rule. After that REDline stops until you put in a licence file from Hexagon Systems (vamsipreetham1802@gmail.com, WhatsApp +918688471588). Your data stays on your PC and yours: you can still save it as files. To know that a PC has had its 3 months, REDline keeps a small note with the first day on the PC (folder and registry key "Hexagon Systems"). It stays when REDline is removed, and it is not sent anywhere.
 3. **What you may not do** without written permission from Hexagon Systems:
    - copy, publish, sell, rent, lend, host for others or hand out REDline or any part of it (link to its download page instead);
    - change it, build other works from it, or present it as your own;
