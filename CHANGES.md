@@ -1,5 +1,63 @@
 # What changed in REDline
 
+## 30 December 2026: about a hundred fixes
+
+Six test rounds on one day: security, several people at once, files and live data, the numbers, the Windows program, and every screen used carelessly. Team mode was tried between two separate machines.
+
+**Please check your results if you use one of these.** Older versions showed them wrong. Runs already imported keep the old values until you choose **Re-parse** (run → Details):
+- CSV files whose time is in minutes or hours, or has the date and the clock in two columns, or numbers written like `1.234,5`
+- TDMS files with interleaved recordings or scaled whole numbers; HDF5, netCDF and MATLAB files with time in minutes, milliseconds or "days since…", or packed values
+- NMEA logs that run over midnight (one second was a day late); MDF4 files with value tables or repeated names
+
+**Numbers and verdicts**
+- A requirement stays **failed** when a later log simply does not hold its channels. It went back to "in progress".
+- Checks without data are no longer counted as passed; the debrief says "not judged".
+- The last sample of a recording counts for rate limits.
+- A failed limit shows the digits that made it fail, not "max 50 (limit ≤ 50)".
+- Spectra were too low at high frequencies in very fast recordings.
+- Static fire reads kg, g and lbf as what they are, and refuses a channel that is not a force.
+- Live alarms of a limit that counts only in a condition ("only in hover") follow that condition.
+- A sea-trial certificate says "not validated" until someone has validated it.
+- Remaining battery range, mean wind direction, rolling means across a gap, and dates in time zones east of UTC are right.
+
+**Several people at once**
+- Tags, notes, workbooks and procedures: a colleague's change is no longer overwritten without a word.
+- A test point cannot be signed off while a limit that was just added is still being checked.
+- Deleting something while a colleague works on it no longer fails halfway or takes a file that is still needed.
+- What colleagues write, find or upload shows by itself.
+- @mentions work for names such as `neil.o'brien` and for names added by editing a message.
+- Changing a limit no longer sends old critical findings to your chat again, or holds up a colleague's upload.
+- Someone whose access was taken away while REDline is open reads that, instead of empty lists.
+
+**Who sees what**
+- A vehicle used in two programs no longer shows one program's run names and settings to the other.
+- Marked runs: their names and results stay out of webhooks, AI agent reports, comments, evidence packs and copies for people who are not cleared for them. A replay is marked like its source.
+- Someone who made their own account sees no vehicles until they are added to a program. External viewers do not see the members.
+- One person trying wrong team codes no longer locks out a colleague with a good one.
+- A program file (.redline) made to do harm is refused.
+
+**Files and live data**
+- Two pumps that both have a "Pressure" on an OPC UA server are two channels. One odd message no longer stops an MQTT or OPC UA feed.
+- Copying a program to a team takes its formulas and ICDs along.
+- The same file sent from two windows arrives whole. A file of zeros is refused. Large CSV files need far less memory in the Mapping Wizard.
+- A damaged DBC, UFF or Parquet file is named in plain words.
+
+**Windows program**
+- Updates install for Windows users whose name is written in Hindi and other scripts.
+- Company proxy: the team's main PC starts, and colleagues can open it.
+- PC names with more than 15 letters work in a team. A name with `_` or `ü` is refused with the reason, because nobody could sign in.
+- A first install that was cut off starts again and still shows the password.
+- Undoing an update is safe with a full disk or a power cut. REDline's engine survives an update of WSL.
+- Another program on REDline's port is named. Backups go on after the PC's clock was wrong.
+- PCs with an ARM processor are told at once that REDline needs Intel or AMD.
+
+**Screens**
+- A form that is refused keeps what you typed. Leaving a report, schedule or procedure with unsaved changes asks first.
+- After the PC slept, REDline signs you in again by itself, without losing what you were typing.
+- "REDline does not answer" is no longer shown as "not found".
+- Negative limits can be typed in a step. A limit without a channel is refused, not dropped.
+- Esc closes every dialog, rows open with the keyboard, long names wrap, Play at the end starts again.
+
 ## 30 December 2026: admin access, sign-in and team fixes
 
 **Admin access**
