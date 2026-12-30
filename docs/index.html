@@ -427,7 +427,7 @@
   <p>Windows <b>Settings → Apps → REDline → Uninstall</b>. Your data stays on the PC unless you say twice that it should be deleted too.</p>
   <h2>On a team server (for IT)</h2>
   <ol class="steps">
-    <li>Copy the settings file: <code>cp deploy/.env.example deploy/.env</code> and put a strong password in every line that asks for one. REDline refuses to start while a password is missing.</li>
+    <li>Make the settings file: <code>python deploy/new_env.py</code> writes <code>deploy/.env</code> with a random password in every line that needs one. REDline refuses to start while a password is missing.</li>
     <li>Start everything: <code>docker compose -f deploy/docker-compose.yml up -d</code>. For a site with no internet, use the offline bundle (one file, about 1 GB, installs in about a minute with no network).</li>
     <li>Wait until <code>docker compose ps</code> shows <b>api</b> as <b>healthy</b> (about a minute).</li>
     <li>On the server, open <b>http://localhost:3000</b>. Everyone else opens <b>https://&lt;server-name&gt;:3443</b> in a browser.</li>

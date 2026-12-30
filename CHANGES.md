@@ -1,5 +1,15 @@
 # What changed in REDline
 
+## 30 December 2026: security update
+
+Please install this one, above all if your team opens REDline over the network.
+- The web server inside REDline is replaced by the current version (nginx 1.30.9). The old one had published security holes.
+- Three building blocks that read recordings and sign data (pyo3, serde_json, curve25519-dalek) are updated for the same reason.
+- Uploading a file whose run name holds an invisible zero character no longer ends in "internal server error".
+- We searched REDline, its history and its download for keys and passwords: none of ours is in there. Every installed copy makes its own.
+
+Nothing changes in how you work, and your data stays as it is.
+
 ## 30 December 2026: about a hundred fixes
 
 Six test rounds on one day: security, several people at once, files and live data, the numbers, the Windows program, and every screen used carelessly. Team mode was tried between two separate machines.
