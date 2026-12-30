@@ -1,5 +1,14 @@
 # What changed in REDline
 
+## 30 December 2026, evening: nothing you typed is lost
+
+- When your sign-in ends while you are typing, the page and your text stay. Sign in again in the small window and carry on. Someone else cannot save your text under their name.
+- A ninth channel no longer pushes the first one out of the plot: REDline says that 8 is the most and keeps what you chose.
+- Changing tabs on a workbook link keeps the channels you ticked.
+- Error messages name the field as you see it ("Offset (s)"), not by its name in the code.
+- A request with an impossible time or number gets a clear answer, not "internal server error".
+- Very large TDMS files are read in pieces. A 125 MB file needed 2.4 GB of memory before, now about 30 MB.
+
 ## 30 December 2026: security update
 
 Please install this one, above all if your team opens REDline over the network.
